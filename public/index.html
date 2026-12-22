@@ -34,13 +34,19 @@
         <!-- city, trees, road and the EV auto -->
         <svg class="scene" viewBox="0 0 420 210" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Electric auto rickshaw on a green city road">
           <defs>
-            <linearGradient id="bldFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28" /><stop offset="1" stop-color="#ffffff" stop-opacity=".08" /></linearGradient>
-            <linearGradient id="bldNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8a6" /><stop offset="1" stop-color="#3fb878" /></linearGradient>
-            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7780" /><stop offset="1" stop-color="#48535b" /></linearGradient>
-            <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3.5" height="4.5" rx=".6" fill="#ffffff" opacity=".45" /></pattern>
+            <linearGradient id="bldFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8fbe8" stop-opacity=".42" /><stop offset="1" stop-color="#d8fbe8" stop-opacity=".12" /></linearGradient>
+            <linearGradient id="bldNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ee0b3" /><stop offset="1" stop-color="#22a066" /></linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b74" /><stop offset="1" stop-color="#3a464e" /></linearGradient>
+            <radialGradient id="sun"><stop offset="0" stop-color="#fff4c7" /><stop offset=".35" stop-color="#ffd66b" stop-opacity=".85" /><stop offset="1" stop-color="#ffc94a" stop-opacity="0" /></radialGradient>
+            <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3.5" height="4.5" rx=".6" fill="#fff3c4" opacity=".75" /></pattern>
           </defs>
           <!-- the city, trees and road keep moving past, so the auto looks like it is running.
                Each layer is drawn twice side by side and slides one width, then repeats. -->
+          <!-- morning sun behind the city, and two slow clouds -->
+          <circle cx="132" cy="92" r="70" fill="url(#sun)" opacity=".9" />
+          <circle cx="132" cy="92" r="17" fill="#fff6d6" />
+          <g class="cloud c1" fill="#ffffff" opacity=".55"><ellipse cx="60" cy="30" rx="26" ry="9" /><ellipse cx="74" cy="24" rx="14" ry="10" /><ellipse cx="50" cy="26" rx="11" ry="8" /></g>
+          <g class="cloud c2" fill="#ffffff" opacity=".4"><ellipse cx="330" cy="18" rx="22" ry="7" /><ellipse cx="342" cy="13" rx="12" ry="8" /></g>
           <!-- far skyline (slowest) -->
           <g class="move m-far"><g id="layFar" fill="url(#bldFar)">
             <rect x="8" y="62" width="26" height="110" /><rect x="38" y="40" width="22" height="132" /><rect x="64" y="78" width="30" height="94" />

@@ -50,17 +50,23 @@ body {
 .logo-box.small img { border-radius: 10px; }
 
 /* ================= AUTH ================= */
-#authScreen { background: #f3faf6; }
+#authScreen { background: linear-gradient(#f2fbf6, #ffffff 55%); }
 .hero {
   position: relative; padding: 30px 0 0; text-align: center; color: var(--white); overflow: hidden;
   background:
-    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 60%),
-    linear-gradient(170deg, #1fbf6c 0%, #0f9d58 45%, #0b7a43 100%);
+    radial-gradient(90% 55% at 50% 0%, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, #075c35 0%, #0b8a4c 30%, #14a862 62%, #46c785 86%, #7fdcaa 100%);
 }
 .hero > * { position: relative; z-index: 1; }
 .brand { font-size: 30px; font-weight: 800; letter-spacing: 0.3px; text-shadow: 0 2px 6px rgba(0, 60, 30, .25); }
 .tagline { margin: 6px auto 0; font-size: 13px; letter-spacing: 1px; opacity: .95; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.tagline::before, .tagline::after { content: ""; width: 26px; height: 1.5px; background: rgba(255,255,255,.7); border-radius: 2px; }
+.tagline::before, .tagline::after { content: ""; width: 26px; height: 2px; background: linear-gradient(90deg, transparent, #ffd66b); border-radius: 2px; }
+.tagline::after { transform: scaleX(-1); }
+/* a soft glow behind the logo */
+.hero .logo-box { box-shadow: 0 10px 24px rgba(4, 60, 32, .32), 0 0 0 6px rgba(255, 255, 255, .12); }
+.cloud { animation: cloud 40s linear infinite; }
+.cloud.c2 { animation-duration: 55s; animation-delay: -20s; }
+@keyframes cloud { from { transform: translateX(-60px); } to { transform: translateX(420px); } }
 .logo-box { width: 84px; height: 84px; border-radius: 24px; padding: 7px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(4, 60, 32, .3); }
 
 .scene { display: block; width: 100%; height: auto; margin: 4px 0 -2px; }
@@ -100,7 +106,7 @@ body {
 .leaf.l2 { top: 40px; right: 10%; transform: rotate(30deg); animation-delay: -2.5s; width: 22px; height: 13px; }
 .leaf.l3 { top: 150px; right: 22%; transform: rotate(10deg); animation-delay: -5s; width: 13px; height: 8px; opacity: .7; }
 @keyframes leaf { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 6px 10px; rotate: 18deg; } }
-@media (prefers-reduced-motion: reduce) { .leaf, .scene .ev-auto, .auto-arrive, .speed, .wheel, .move, .lane, .dust circle { animation: none; } .speed, .dust { display: none; } }
+@media (prefers-reduced-motion: reduce) { .leaf, .scene .ev-auto, .auto-arrive, .speed, .wheel, .move, .lane, .dust circle, .cloud, .btn-go::after { animation: none; } .speed, .dust { display: none; } }
 
 .card { margin: -6px 18px 0; padding: 0 2px 8px; position: relative; z-index: 2; }
 
@@ -137,7 +143,7 @@ body {
   box-shadow: 0 3px 10px rgba(6, 78, 43, .05);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.input-wrap:focus-within { border-color: var(--green); box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.15); }
+.input-wrap:focus-within { border-color: #14a862; box-shadow: 0 0 0 4px rgba(20, 168, 98, 0.16); }
 .prefix { padding: 0 2px 0 14px; font-weight: 600; color: var(--green-dark); }
 .suffix { padding: 0 14px 0 2px; font-weight: 600; color: var(--muted); font-size: 13px; }
 .input-wrap input {
@@ -172,6 +178,12 @@ body {
 /* sign-in buttons: rounder, with an arrow in a circle */
 .btn-go { border-radius: 16px; padding: 15px 20px; display: flex; align-items: center; justify-content: center; gap: 12px;
   background: linear-gradient(135deg, #22c372 0%, #0f9d58 55%, #0b7a43 100%); box-shadow: 0 10px 22px rgba(11, 122, 67, .32); }
+/* a light sheen runs across the sign-in button now and then */
+.btn-go { position: relative; overflow: hidden; }
+.btn-go::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: sheen 4.5s ease-in-out 2.2s infinite; }
+@keyframes sheen { 0% { left: -40%; } 22%, 100% { left: 130%; } }
+.btn-go:disabled::after { display: none; }
 .btn-go .go { width: 26px; height: 26px; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; }
 .btn-go .go svg { width: 16px; height: 16px; fill: none; stroke: #0b7a43; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .foot { margin-top: auto; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); }
