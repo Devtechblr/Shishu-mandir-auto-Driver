@@ -13,13 +13,13 @@ service firebase.storage {
         && (request.auth.uid == uid
           || firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.status == 'Active');
 
-      // the driver can upload (or re-try an upload) for a date until that day's entry is submitted
+      // the driver can upload (or re-try an upload) for their own date folder;
+      // duplicate entries are blocked by Firestore rules on drivers/{uid}/entries/{date}
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && fileName.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}[.]jpg$')
         && request.resource.size < 5 * 1024 * 1024
-        && request.resource.contentType.matches('image/.*')
-        && !firestore.exists(/databases/(default)/documents/drivers/$(uid)/entries/$(fileName.split('[.]')[0]));
+        && request.resource.contentType.matches('image/.*');
 
       allow delete: if false;
     }
