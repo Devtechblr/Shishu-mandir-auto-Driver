@@ -39,31 +39,35 @@
             <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7780" /><stop offset="1" stop-color="#48535b" /></linearGradient>
             <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3.5" height="4.5" rx=".6" fill="#ffffff" opacity=".45" /></pattern>
           </defs>
-          <!-- far skyline -->
-          <g fill="url(#bldFar)">
+          <!-- the city, trees and road keep moving past, so the auto looks like it is running.
+               Each layer is drawn twice side by side and slides one width, then repeats. -->
+          <!-- far skyline (slowest) -->
+          <g class="move m-far"><g id="layFar" fill="url(#bldFar)">
             <rect x="8" y="62" width="26" height="110" /><rect x="38" y="40" width="22" height="132" /><rect x="64" y="78" width="30" height="94" />
             <rect x="250" y="50" width="24" height="122" /><rect x="278" y="28" width="20" height="144" /><rect x="302" y="70" width="34" height="102" />
             <rect x="340" y="44" width="22" height="128" /><rect x="366" y="82" width="30" height="90" /><rect x="398" y="58" width="22" height="114" />
             <path d="M282 28 L288 14 L294 28 Z" />
-          </g>
+          </g><use href="#layFar" x="-420" /></g>
           <!-- near skyline with windows -->
-          <g>
+          <g class="move m-near"><g id="layNear">
             <rect x="20" y="96" width="34" height="76" fill="url(#bldNear)" opacity=".75" /><rect x="20" y="96" width="34" height="76" fill="url(#win)" />
             <rect x="300" y="88" width="30" height="84" fill="url(#bldNear)" opacity=".75" /><rect x="300" y="88" width="30" height="84" fill="url(#win)" />
             <rect x="352" y="104" width="40" height="68" fill="url(#bldNear)" opacity=".75" /><rect x="352" y="104" width="40" height="68" fill="url(#win)" />
-          </g>
-          <!-- trees -->
-          <g>
+          </g><use href="#layNear" x="-420" /></g>
+          <!-- trees (fastest) -->
+          <g class="move m-trees"><g id="layTrees">
             <rect x="34" y="150" width="4" height="22" fill="#2e6b3f" /><circle cx="36" cy="140" r="18" fill="#2e9e55" /><circle cx="22" cy="150" r="13" fill="#38b062" /><circle cx="50" cy="150" r="13" fill="#249349" />
             <rect x="86" y="146" width="4" height="26" fill="#2e6b3f" /><circle cx="88" cy="132" r="22" fill="#38b062" /><circle cx="72" cy="146" r="14" fill="#2e9e55" /><circle cx="104" cy="146" r="14" fill="#249349" />
             <rect x="136" y="156" width="3" height="16" fill="#2e6b3f" /><circle cx="137" cy="148" r="12" fill="#2e9e55" />
             <rect x="398" y="150" width="4" height="22" fill="#2e6b3f" /><circle cx="400" cy="140" r="17" fill="#2e9e55" /><circle cx="414" cy="150" r="12" fill="#249349" />
-          </g>
+            <rect x="224" y="152" width="3" height="20" fill="#2e6b3f" /><circle cx="225" cy="144" r="13" fill="#2e9e55" /><circle cx="238" cy="152" r="9" fill="#249349" />
+            <rect x="318" y="150" width="3" height="22" fill="#2e6b3f" /><circle cx="319" cy="140" r="15" fill="#38b062" />
+          </g><use href="#layTrees" x="-420" /></g>
           <!-- grass and road -->
           <path d="M0 168 H420 V180 H0 Z" fill="#4cc27f" />
           <path d="M0 176 L420 168 L420 196 L0 210 Z" fill="url(#road)" />
           <path d="M0 176 L420 168" stroke="#9aa6ad" stroke-width="2" />
-          <path d="M150 190 L420 182" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity=".8" />
+          <path class="lane" d="M0 194 L420 182" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity=".8" />
           <!-- the EV auto -->
           <!-- the EV auto photo (transparent background) -->
           <!-- it drives in from the right, front first, and stops on the road -->
@@ -74,6 +78,8 @@
               <path d="M394 160 H430" stroke-width="2" />
             </g>
             <ellipse cx="300" cy="200" rx="88" ry="6" fill="rgba(0,0,0,.28)" />
+            <!-- small dust puffs behind the rear wheel while it runs -->
+            <g class="dust" fill="#ffffff"><circle cx="392" cy="196" r="5" /><circle cx="392" cy="196" r="4" /><circle cx="392" cy="196" r="3" /></g>
             <image href="images/ev-auto.webp" class="ev-auto" x="214" y="44" width="176" height="158" preserveAspectRatio="xMidYMax meet" />
           </g>
           <!-- white waves -->
