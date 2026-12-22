@@ -27,6 +27,23 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 The APK: `app\build\outputs\apk\release\app-release.apk`
 
+For the Play Store, build an App Bundle instead:
+
+```powershell
+.\gradlew.bat bundleRelease
+```
+
+The AAB: `app\build\outputs\bundle\release\app-release.aab`. It is signed with the key below (the upload key).
+
+### Play Store notes
+
+- Play App Signing: Google signs the app it sends to phones with its own key. Copy that key's SHA-256 from
+  Play Console → Test and release → App integrity → App signing key certificate, and add it to
+  `sha256_cert_fingerprints` in `public/.well-known/assetlinks.json` (keep the current one too), then deploy
+  hosting. Without it, the app from Play shows an address bar at the top.
+- Play only accepts apps that target a recent Android version (API 36 since 31 August 2026). Raise
+  `targetSdk` when Google raises the requirement.
+
 ## Signing key – keep it safe
 
 `shishu-mandir-driver.keystore` and `keystore.properties` (its password) are on the build computer only and are
