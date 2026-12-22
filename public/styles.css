@@ -69,6 +69,13 @@ body {
 @keyframes cloud { from { transform: translateX(-60px); } to { transform: translateX(420px); } }
 .logo-box { width: 84px; height: 84px; border-radius: 24px; padding: 7px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(4, 60, 32, .3); }
 
+/* logo left, name and tagline to its right */
+.brand-row { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 20px; }
+.brand-row .logo-box { margin: 0; flex-shrink: 0; width: 72px; height: 72px; border-radius: 20px; padding: 6px; }
+.brand-text { text-align: left; min-width: 0; }
+.brand-row .brand { font-size: 28px; line-height: 1.15; white-space: nowrap; }
+.brand-row .tagline { justify-content: flex-start; margin-top: 6px; }
+.brand-row .tagline::before { display: none; }
 .scene { display: block; width: 100%; height: auto; margin: 4px 0 -2px; }
 /* running: a quick small bounce like an auto on the road */
 .scene .ev-auto { animation: rumble .38s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .25)); }
@@ -102,9 +109,9 @@ body {
 
 /* falling leaves */
 .leaf { position: absolute; z-index: 0; width: 18px; height: 11px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #b7f5cf, #5fd894); opacity: .9; animation: leaf 7s ease-in-out infinite; }
-.leaf.l1 { top: 74px; left: 8%; transform: rotate(-25deg); }
-.leaf.l2 { top: 40px; right: 10%; transform: rotate(30deg); animation-delay: -2.5s; width: 22px; height: 13px; }
-.leaf.l3 { top: 150px; right: 22%; transform: rotate(10deg); animation-delay: -5s; width: 13px; height: 8px; opacity: .7; }
+.leaf.l1 { top: 122px; left: 34%; transform: rotate(-25deg); }
+.leaf.l2 { top: 110px; right: 7%; transform: rotate(30deg); animation-delay: -2.5s; width: 22px; height: 13px; }
+.leaf.l3 { top: 12px; right: 5%; transform: rotate(10deg); animation-delay: -5s; width: 13px; height: 8px; opacity: .7; }
 @keyframes leaf { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 6px 10px; rotate: 18deg; } }
 @media (prefers-reduced-motion: reduce) { .leaf, .scene .ev-auto, .auto-arrive, .speed, .wheel, .move, .lane, .dust circle, .cloud, .btn-go::after { animation: none; } .speed, .dust { display: none; } }
 
@@ -466,6 +473,8 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 /* Small phones (320–360px wide) */
 @media (max-width: 360px) {
   .brand { font-size: 24px; }
+  .brand-row .brand { font-size: 23px; }
+  .brand-row .logo-box { width: 60px; height: 60px; }
   .logo-box { width: 64px; height: 64px; }
   .card { margin: 0 14px; }
   .top-bar { padding-left: 14px; padding-right: 14px; gap: 10px; }
@@ -490,7 +499,7 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 @media (max-height: 640px) {
   .scene { max-height: 30vh; }
   .hero { padding-top: calc(18px + env(safe-area-inset-top)); }
-  .logo-box:not(.small) { width: 58px; height: 58px; margin-bottom: 8px; }
+  .logo-box:not(.small) { width: 58px; height: 58px; }
 }
 
 /* Big phones / tablets: keep the app phone-width and centred */
@@ -517,7 +526,7 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 @media (max-height: 480px) {
   .hero { padding: calc(12px + env(safe-area-inset-top)) 16px 4px; }
   .hero-bg { bottom: 40px; border-radius: 0 0 28px 28px; }
-  .logo-box:not(.small) { width: 46px; height: 46px; margin-bottom: 6px; border-radius: 14px; padding: 3px; }
+  .logo-box:not(.small) { width: 46px; height: 46px; border-radius: 14px; padding: 3px; }
   .brand { font-size: 20px; }
   .tagline { font-size: 12px; margin-top: 2px; }
   .scene { max-height: 34vh; }
