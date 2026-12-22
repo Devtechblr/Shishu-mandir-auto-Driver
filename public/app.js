@@ -402,9 +402,12 @@ function clearPhoto() {
   entryForm.photo.value = "";
 }
 
-// Shrink the km-meter photo to about 5 KB before upload: quick on slow mobile data and cheap to store.
-// Black-and-white with a little extra contrast keeps the meter digits readable at this small size.
-const PHOTO_TARGET = 5 * 1024;
+// Make the km-meter photo smaller before upload while keeping the meter numbers sharp and easy to read:
+// colour, up to 1600 px on the long side, good JPEG quality. Usually 150-300 KB (a phone photo is 3-6 MB).
+const PHOTO_LONG_SIDE = 1600;
+const PHOTO_MIN_SIDE = 1200;          // never smaller than this, so the digits stay clear
+const PHOTO_TARGET = 350 * 1024;      // aim at or below this
+const PHOTO_QUALITIES = [0.85, 0.78, 0.7];
 const canvasBlob = (c, q) => new Promise((res) => c.toBlob(res, "image/jpeg", q));
 
 function loadImage(file) {
@@ -430,39 +433,33 @@ async function compressImage(file) {
     w = src.width || src.naturalWidth;
     h = src.height || src.naturalHeight;
     if (!w || !h) throw new Error("Could not read this photo. Please take it again.");
-    // one black-and-white copy, at most 560 px on the long side; smaller tries are made from it
+    // one colour copy, at most 1600 px on the long side
     const big = Math.max(w, h);
-    const base = document.createElement("canvas");
-    const s0 = Math.min(1, 560 / big);
-    base.width = Math.max(1, Math.round(w * s0));
-    base.height = Math.max(1, Math.round(h * s0));
-    const g = base.getContext("2d");
-    g.filter = "grayscale(1) contrast(1.15)"; // ignored by old browsers: then it simply stays in colour
-    g.imageSmoothingQuality = "high";
-    g.drawImage(src, 0, 0, base.width, base.height);
-
-    // aim straight at about 5 KB: lower the quality first, then the size (never below 300 px)
-    let canvas = base, q = 0.35, best = null;
-    for (let i = 0; i < 6; i++) {
-      const blob = await canvasBlob(canvas, q);
-      if (!blob) break;
-      if (!best || blob.size < best.size) best = blob;
-      if (blob.size <= PHOTO_TARGET) return blob;
-      if (q > 0.15) {
-        q = 0.15;
-        continue;
-      }
-      const long = Math.max(canvas.width, canvas.height);
-      if (long <= 300) break;
-      const next = Math.max(300, Math.round(long * Math.sqrt(PHOTO_TARGET / blob.size) * 0.95));
+    const draw = (long) => {
+      const s = Math.min(1, long / big);
       const c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round((canvas.width * next) / long));
-      c.height = Math.max(1, Math.round((canvas.height * next) / long));
-      c.getContext("2d").drawImage(base, 0, 0, c.width, c.height);
-      canvas = c;
+      c.width = Math.max(1, Math.round(w * s));
+      c.height = Math.max(1, Math.round(h * s));
+      const g = c.getContext("2d");
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = "high";
+      g.drawImage(src, 0, 0, c.width, c.height);
+      return c;
+    };
+
+    // good quality first; only very detailed photos get a little lower quality, then a little smaller
+    let best = null;
+    for (const long of [PHOTO_LONG_SIDE, PHOTO_MIN_SIDE]) {
+      const canvas = draw(long);
+      for (const q of PHOTO_QUALITIES) {
+        const blob = await canvasBlob(canvas, q);
+        if (!blob) continue;
+        if (!best || blob.size < best.size) best = blob;
+        if (blob.size <= PHOTO_TARGET) return blob;
+      }
     }
     if (!best) throw new Error("Could not read this photo. Please take it again.");
-    return best; // the smallest we could make while keeping it readable
+    return best; // still sharp; a bit bigger than the aim
   } finally {
     done();
   }
