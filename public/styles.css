@@ -555,3 +555,33 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 .stat-num.sk-text { width: 70%; margin-inline: auto; background-image: linear-gradient(90deg, rgba(255,255,255,.14) 25%, rgba(255,255,255,.3) 50%, rgba(255,255,255,.14) 75%); }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .sk, .sk-text, .boot .spin { animation: none; } }
+
+/* ---------- sign-in screen on every phone size ---------- */
+/* the error line takes no space until there is a message */
+.msg:empty { display: none; }
+
+/* short phones (e.g. 320 x 568): a smaller picture and tighter spacing so the Login button stays on screen */
+@media (max-height: 600px) and (orientation: portrait) {
+  .hero { padding-top: calc(18px + env(safe-area-inset-top)); }
+  .scene { max-height: 24vh; }
+  .tabs { margin-bottom: 14px; }
+  .form { gap: 10px; }
+  .input-wrap input { padding-top: 11px; padding-bottom: 11px; }
+  .btn-go { padding-top: 13px; padding-bottom: 13px; }
+}
+
+/* landscape phones: picture on the left, form on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app:has(#authScreen.active) { max-width: 920px; }
+  #authScreen.active { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 100dvh; }
+  #authScreen .hero { grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between;
+    position: sticky; top: 0; height: 100dvh; align-self: start;
+    padding: calc(16px + env(safe-area-inset-top)) 0 0 env(safe-area-inset-left); }
+  #authScreen .scene { max-height: calc(100dvh - 96px); margin-top: auto; }
+  #authScreen .card { margin: 0; padding: calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px 20px; align-self: center; }
+  #authScreen .tabs { margin-bottom: 12px; }
+  #authScreen .form { gap: 9px; }
+  #authScreen .input-wrap input { padding-top: 10px; padding-bottom: 10px; }
+  #authScreen .btn-go { padding-top: 11px; padding-bottom: 11px; }
+  #authScreen .auth-credit { grid-column: 2; margin-top: 0; padding-top: 40px; }
+}
