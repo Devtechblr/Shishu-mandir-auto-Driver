@@ -15,66 +15,73 @@
   <link rel="modulepreload" href="firebase-backend.js" />
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true"><symbol id="evAutoArt" viewBox="0 0 320 200">
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <linearGradient id="evRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8cf0" /><stop offset="1" stop-color="#1557b0" /></linearGradient>
+    <linearGradient id="evGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3550" /><stop offset=".55" stop-color="#2f6a96" /><stop offset="1" stop-color="#7fb7dc" /></linearGradient>
+    <linearGradient id="evBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset=".75" stop-color="#f1f5f8" /><stop offset="1" stop-color="#d9e2e8" /></linearGradient>
+    <radialGradient id="evRim" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4f7f9" /><stop offset="1" stop-color="#9aa8b2" /></radialGradient>
+  </defs>
+  <symbol id="evAutoArt" viewBox="0 0 320 200">
     <!-- ground shadow -->
-    <ellipse cx="165" cy="184" rx="140" ry="7" fill="rgba(0,0,0,0.14)" />
-    <!-- rear blue panel -->
-    <rect x="280" y="48" width="16" height="72" rx="3" fill="#1e88e5" />
-    <!-- roof posts -->
-    <rect x="128" y="48" width="4" height="66" fill="#90a4ae" />
-    <rect x="206" y="48" width="4" height="64" fill="#90a4ae" />
-    <!-- blue passenger seat -->
-    <rect x="216" y="66" width="12" height="46" rx="4" fill="#1565c0" />
-    <rect x="216" y="98" width="62" height="14" rx="5" fill="#1976d2" />
-    <!-- driver seat -->
-    <rect x="140" y="94" width="40" height="12" rx="4" fill="#eceff1" />
-    <rect x="170" y="74" width="10" height="32" rx="4" fill="#eceff1" />
-    <!-- front windshield frame (blue) + glass -->
-    <path d="M62 48 L92 48 L84 110 L44 110 Z" fill="#1e88e5" />
-    <path d="M68 54 L86 54 L80 102 L54 102 Z" fill="#dff1ff" opacity="0.95" />
+    <ellipse cx="170" cy="189" rx="146" ry="7" fill="rgba(0,0,0,.18)" />
+    <!-- dark skirt behind the wheels -->
+    <rect x="52" y="152" width="250" height="18" rx="4" fill="#2a3640" />
+    <!-- white body: nose, windshield, roof line, rear -->
+    <path d="M40 168 L35 142 Q33 121 50 113 L66 106 L84 46 L292 46 Q303 46 303 58 L303 160 Q303 168 295 168 Z"
+          fill="url(#evBody)" stroke="#c3d0d9" stroke-width="1.5" stroke-linejoin="round" />
+    <!-- blue windshield frame + glass -->
+    <path d="M66 106 L84 46 L108 46 L102 106 Z" fill="#1f6fd1" />
+    <path d="M72 101 L87 51 L103 51 L98 101 Z" fill="url(#evGlass)" />
+    <path d="M78 99 L90 54 L95 54 L83 99 Z" fill="#ffffff" opacity=".28" />
+    <!-- side windows -->
+    <rect x="110" y="53" width="58" height="50" rx="6" fill="url(#evGlass)" />
+    <rect x="176" y="53" width="62" height="50" rx="6" fill="url(#evGlass)" />
+    <rect x="246" y="53" width="48" height="50" rx="6" fill="url(#evGlass)" />
+    <path d="M118 103 L146 53 L156 53 L128 103 Z M186 103 L214 53 L222 53 L194 103 Z M254 103 L276 53 L282 53 L260 103 Z" fill="#ffffff" opacity=".2" />
+    <!-- pillars -->
+    <rect x="168" y="50" width="8" height="58" fill="#1f6fd1" />
+    <rect x="238" y="50" width="8" height="58" fill="#1f6fd1" />
+    <!-- door line and handle -->
+    <path d="M172 108 V150" stroke="#cdd9e2" stroke-width="1.5" />
+    <rect x="152" y="116" width="12" height="4" rx="2" fill="#9fb0bc" />
+    <!-- blue roof with EV AUTO -->
+    <path d="M80 47 L87 22 Q90 13 101 13 L290 13 Q304 13 304 27 L304 47 Z" fill="url(#evRoof)" />
+    <rect x="78" y="44" width="228" height="6" rx="3" fill="#124c9c" />
+    <text x="196" y="37" text-anchor="middle" font-family="Poppins, Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#ffffff" letter-spacing="3">EV AUTO</text>
     <!-- side mirror -->
-    <path d="M64 70 L50 64" stroke="#37474f" stroke-width="2.5" stroke-linecap="round" />
-    <rect x="42" y="58" width="10" height="8" rx="2" fill="#37474f" />
-    <!-- handle bar -->
-    <path d="M90 96 L116 92" stroke="#37474f" stroke-width="4" stroke-linecap="round" />
-    <!-- roof canopy (blue) -->
-    <path d="M58 46 Q60 20 92 18 L284 18 Q298 20 298 34 L298 46 Z" fill="#1e88e5" />
-    <rect x="56" y="44" width="244" height="7" rx="3" fill="#1565c0" />
-    <!-- white roof trim -->
-    <path d="M70 22 L290 22" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" opacity="0.8" />
-    <!-- front nose (white) -->
-    <path d="M46 110 L104 110 L104 162 L34 162 Q24 162 26 150 L32 126 Q36 110 46 110 Z" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5" />
-    <!-- headlight -->
-    <circle cx="40" cy="130" r="9" fill="#1e88e5" />
-    <circle cx="40" cy="130" r="5" fill="#fff7c2" />
-    <!-- indicator -->
-    <rect x="30" y="146" width="10" height="4" rx="2" fill="#ffb300" />
-    <!-- main body (white) -->
-    <path d="M104 114 L292 114 Q302 114 302 124 L302 152 Q302 162 292 162 L104 162 Z" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5" />
-    <!-- floor / footrest -->
-    <rect x="104" y="114" width="40" height="8" fill="#455a64" />
-    <!-- blue lower trim -->
-    <rect x="34" y="156" width="268" height="5" fill="#1e88e5" />
-    <!-- green EV badge -->
-    <circle cx="172" cy="136" r="11" fill="#12b76a" />
-    <path d="M174 127 L166 138 L172 138 L169 146 L178 134 L172 134 Z" fill="#ffffff" />
-    <!-- rear tail light -->
-    <rect x="296" y="126" width="5" height="12" rx="2" fill="#e53935" />
+    <path d="M82 76 L66 70" stroke="#2a3640" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="58" y="63" width="11" height="10" rx="3" fill="#2a3640" />
+    <!-- blue stripe -->
+    <path d="M36 144 L303 144 L303 151 L37 151 Z" fill="#1f6fd1" />
+    <!-- green leaf on the rear panel -->
+    <g transform="translate(262 112) rotate(-20)">
+      <path d="M0 14 C0 2 10 -6 24 -6 C24 8 14 16 0 14 Z" fill="#22b45e" />
+      <path d="M2 12 L18 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+    <!-- headlight, indicator, bumper -->
+    <circle cx="47" cy="125" r="8.5" fill="#1f6fd1" />
+    <circle cx="47" cy="125" r="5" fill="#fff8d6" />
+    <rect x="40" y="136" width="10" height="4" rx="2" fill="#ffb300" />
+    <rect x="33" y="158" width="30" height="9" rx="4" fill="#2a3640" />
+    <!-- rear light -->
+    <rect x="298" y="118" width="5" height="16" rx="2" fill="#e53935" />
     <!-- wheels -->
-    <g class="wheel" style="transform-origin:68px 164px">
-      <circle cx="68" cy="164" r="20" fill="#263238" />
-      <circle cx="68" cy="164" r="9" fill="#cfd8dc" />
-      <path d="M68 155 V173 M59 164 H77" stroke="#78909c" stroke-width="2.5" />
+    <circle cx="80" cy="168" r="26" fill="#1f2a32" />
+    <circle cx="256" cy="168" r="26" fill="#1f2a32" />
+    <g class="wheel" style="transform-origin:80px 168px">
+      <circle cx="80" cy="168" r="21" fill="#141b20" />
+      <circle cx="80" cy="168" r="12.5" fill="url(#evRim)" />
+      <path d="M80 157 V179 M69 168 H91 M72.2 160.2 L87.8 175.8 M87.8 160.2 L72.2 175.8" stroke="#7d8c97" stroke-width="2" />
+      <circle cx="80" cy="168" r="4" fill="#5d6b75" />
     </g>
-    <g class="wheel" style="transform-origin:256px 164px">
-      <circle cx="256" cy="164" r="21" fill="#263238" />
-      <circle cx="256" cy="164" r="9" fill="#cfd8dc" />
-      <path d="M256 155 V173 M247 164 H265" stroke="#78909c" stroke-width="2.5" />
+    <g class="wheel" style="transform-origin:256px 168px">
+      <circle cx="256" cy="168" r="21" fill="#141b20" />
+      <circle cx="256" cy="168" r="12.5" fill="url(#evRim)" />
+      <path d="M256 157 V179 M245 168 H267 M248.2 160.2 L263.8 175.8 M263.8 160.2 L248.2 175.8" stroke="#7d8c97" stroke-width="2" />
+      <circle cx="256" cy="168" r="4" fill="#5d6b75" />
     </g>
-    <!-- "EV AUTO" on roof -->
-    <text x="182" y="40" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif"
-          font-size="18" font-weight="800" fill="#ffffff" letter-spacing="3">EV AUTO</text>
-</symbol></svg>
+  </symbol></svg>
 
   <main class="app">
     <!-- shown for a moment while the app checks who is signed in -->
@@ -125,7 +132,7 @@
           <path d="M0 176 L420 168" stroke="#9aa6ad" stroke-width="2" />
           <path d="M150 190 L420 182" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity=".8" />
           <!-- the EV auto -->
-          <use href="#evAutoArt" class="ev-auto" x="186" y="78" width="200" height="125" />
+          <use href="#evAutoArt" class="ev-auto" x="160" y="58" width="236" height="148" />
           <!-- white waves -->
           <path d="M0 160 C 70 186 130 204 210 210 L 0 210 Z" fill="#ffffff" opacity=".55" />
           <path d="M0 176 C 80 198 160 208 236 206 C 320 204 380 196 420 188 L 420 212 L 0 212 Z" fill="#f3faf6" />
