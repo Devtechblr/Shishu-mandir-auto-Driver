@@ -598,3 +598,4 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
   #authScreen .btn-go { padding-top: 11px; padding-bottom: 11px; }
   #authScreen .auth-credit { grid-column: 2; margin-top: 0; padding-top: 40px; }
 }
+.auth-credit .privacy-link { color: #e4fbe9; text-decoration: underline; text-underline-offset: 2px; }
