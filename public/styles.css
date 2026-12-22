@@ -281,7 +281,7 @@ body {
 .row-amt { font-weight: 800; color: var(--green-dark); font-size: 15px; }
 
 .empty { text-align: center; padding: 18px 10px 6px; color: var(--muted); font-size: 13px; }
-.empty svg { width: 130px; opacity: 0.6; }
+.empty img { width: 110px; height: auto; opacity: 0.85; margin-bottom: 4px; }
 
 /* ---------- History ---------- */
 .filter-row { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -426,10 +426,8 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 
 /* Small phones (320–360px wide) */
 @media (max-width: 360px) {
-  .hero { padding-left: 16px; padding-right: 16px; }
-  .brand { font-size: 22px; }
+  .brand { font-size: 24px; }
   .logo-box { width: 64px; height: 64px; }
-  .ev-auto { width: 88%; }
   .card { margin: 0 14px; }
   .top-bar { padding-left: 14px; padding-right: 14px; gap: 10px; }
   .top-title { font-size: 17px; }
@@ -451,7 +449,7 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 
 /* Short screens (small phones, landscape) */
 @media (max-height: 640px) {
-  .ev-auto { width: 62%; }
+  .scene { max-height: 30vh; }
   .hero { padding-top: calc(18px + env(safe-area-inset-top)); }
   .logo-box:not(.small) { width: 58px; height: 58px; margin-bottom: 8px; }
 }
@@ -468,9 +466,8 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 421px) { .bottom-nav { border-left: 0; border-right: 0; } }
 @media (min-width: 481px) { .bottom-nav { border-left: 1px solid var(--line); border-right: 1px solid var(--line); } }
 
-/* The auto picture follows the screen height too, so the form stays in view */
-.ev-auto { width: min(80%, 56vh); }
-@media (max-height: 640px) { .ev-auto { width: min(62%, 46vh); } }
+/* The city scene follows the screen height too, so the form stays in view */
+.scene { max-height: 36vh; }
 
 /* Small phones: long placeholders fit in the box */
 @media (max-width: 360px) {
@@ -484,7 +481,7 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
   .logo-box:not(.small) { width: 46px; height: 46px; margin-bottom: 6px; border-radius: 14px; padding: 3px; }
   .brand { font-size: 20px; }
   .tagline { font-size: 12px; margin-top: 2px; }
-  .ev-auto { width: min(50%, 40vh); margin-top: 4px; }
+  .scene { max-height: 34vh; }
   .tabs { margin-bottom: 14px; }
   .top-bar { padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: 44px; }
   .bottom-nav { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }

@@ -235,7 +235,7 @@ function renderNotifications() {
     return;
   }
   if (!notifItems.length) {
-    el.innerHTML = `<div class="empty"><svg viewBox="0 0 320 200"><use href="#evAutoArt" /></svg><p>No notifications yet</p></div>`;
+    el.innerHTML = `<div class="empty"><img src="images/ev-auto.webp" alt="" loading="lazy" /><p>No notifications yet</p></div>`;
     return;
   }
   el.innerHTML = notifItems
@@ -552,7 +552,7 @@ async function refreshHome() {
 
 function renderList(el, list, emptyText) {
   if (!list.length) {
-    el.innerHTML = `<div class="empty"><svg viewBox="0 0 320 200"><use href="#evAutoArt" /></svg><p>${esc(emptyText)}</p></div>`;
+    el.innerHTML = `<div class="empty"><img src="images/ev-auto.webp" alt="" loading="lazy" /><p>${esc(emptyText)}</p></div>`;
     return;
   }
   el.innerHTML = list
