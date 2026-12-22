@@ -1,12 +1,21 @@
-# Shishu Mandir Driver – Android app (web)
+# Shishu Mandir Driver – Android app (web APK)
 
-A small Android app that opens the driver web app (https://shishu-mandir-app.web.app) full screen.
-Every deploy of the web app reaches the app at once; a new APK is only needed to change the app itself.
+The driver web app (https://shishu-mandir-app.web.app) as an Android app. It is a **Trusted Web Activity**:
+the app opens the website in Chrome, full screen, with the app's own icon and splash screen.
 
-- Package: `com.shishumandir.driverweb` (installs next to the older React Native app, `com.shishumandir.driver`)
-- Meter photo: camera first, gallery as the other choice
-- Back button goes back inside the app; phone calls and other links open in their own apps
-- No internet: a "Try again" page (the small grey line names the error)
+- Every deploy of the web app reaches the app at once; a new APK is only needed to change the app itself
+- Push notifications from the web app (notices, messages, the 7 PM reminder) arrive as this app's
+  notifications, even when the app is closed
+- The camera, sign-in and everything else work exactly as in Chrome
+- Phones without Chrome open the app in a built-in WebView instead (no push there)
+- Package: `com.shishumandir.driverweb` (installs next to the older React Native app, `com.shishumandir.driver`).
+  Version 2.0 replaces the WebView version 1.0 in place (same package and signing key)
+
+## Full screen (no address bar)
+
+Android shows the app without an address bar only when the website names this app and its signing key in
+`public/.well-known/assetlinks.json` (deployed with Firebase Hosting). If the signing key ever changes, put the
+new SHA-256 there (`.\gradlew.bat :app:signingReport`).
 
 ## Build (Windows)
 

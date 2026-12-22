@@ -51,6 +51,10 @@ body {
 
 /* ================= AUTH ================= */
 #authScreen { background: linear-gradient(#f2fbf6, #ffffff 55%); }
+/* tall phones: the footer sits at the very bottom, no white strip under it */
+#authScreen.active { display: flex; flex-direction: column; min-height: 100dvh; }
+#authScreen .auth-credit { margin-top: auto; }
+#authScreen .card { margin-bottom: 18px; }
 .hero {
   position: relative; padding: 30px 0 0; text-align: center; color: var(--white); overflow: hidden;
   background:
