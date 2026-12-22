@@ -85,44 +85,84 @@
     <!-- ================= LOGIN / REGISTER ================= -->
     <div id="authScreen" class="screen">
       <header class="hero">
-        <div class="hero-bg"></div>
+        <span class="leaf l1" aria-hidden="true"></span>
+        <span class="leaf l2" aria-hidden="true"></span>
+        <span class="leaf l3" aria-hidden="true"></span>
         <div class="logo-box"><img src="images/logo.png" alt="Shishu Mandir logo" /></div>
         <h1 class="brand">Shishu Mandir</h1>
-        <p class="tagline">Driver App &middot; Ride Green</p>
-        <svg class="ev-auto" viewBox="0 0 320 200" aria-label="EV Auto rickshaw"><use href="#evAutoArt" /></svg>
+        <p class="tagline"><span>Driver App &middot; Ride Green</span></p>
+        <!-- city, trees, road and the EV auto -->
+        <svg class="scene" viewBox="0 0 420 210" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Electric auto rickshaw on a green city road">
+          <defs>
+            <linearGradient id="bldFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28" /><stop offset="1" stop-color="#ffffff" stop-opacity=".08" /></linearGradient>
+            <linearGradient id="bldNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8a6" /><stop offset="1" stop-color="#3fb878" /></linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7780" /><stop offset="1" stop-color="#48535b" /></linearGradient>
+            <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3.5" height="4.5" rx=".6" fill="#ffffff" opacity=".45" /></pattern>
+          </defs>
+          <!-- far skyline -->
+          <g fill="url(#bldFar)">
+            <rect x="8" y="62" width="26" height="110" /><rect x="38" y="40" width="22" height="132" /><rect x="64" y="78" width="30" height="94" />
+            <rect x="250" y="50" width="24" height="122" /><rect x="278" y="28" width="20" height="144" /><rect x="302" y="70" width="34" height="102" />
+            <rect x="340" y="44" width="22" height="128" /><rect x="366" y="82" width="30" height="90" /><rect x="398" y="58" width="22" height="114" />
+            <path d="M282 28 L288 14 L294 28 Z" />
+          </g>
+          <!-- near skyline with windows -->
+          <g>
+            <rect x="20" y="96" width="34" height="76" fill="url(#bldNear)" opacity=".75" /><rect x="20" y="96" width="34" height="76" fill="url(#win)" />
+            <rect x="300" y="88" width="30" height="84" fill="url(#bldNear)" opacity=".75" /><rect x="300" y="88" width="30" height="84" fill="url(#win)" />
+            <rect x="352" y="104" width="40" height="68" fill="url(#bldNear)" opacity=".75" /><rect x="352" y="104" width="40" height="68" fill="url(#win)" />
+          </g>
+          <!-- trees -->
+          <g>
+            <rect x="34" y="150" width="4" height="22" fill="#2e6b3f" /><circle cx="36" cy="140" r="18" fill="#2e9e55" /><circle cx="22" cy="150" r="13" fill="#38b062" /><circle cx="50" cy="150" r="13" fill="#249349" />
+            <rect x="86" y="146" width="4" height="26" fill="#2e6b3f" /><circle cx="88" cy="132" r="22" fill="#38b062" /><circle cx="72" cy="146" r="14" fill="#2e9e55" /><circle cx="104" cy="146" r="14" fill="#249349" />
+            <rect x="136" y="156" width="3" height="16" fill="#2e6b3f" /><circle cx="137" cy="148" r="12" fill="#2e9e55" />
+            <rect x="398" y="150" width="4" height="22" fill="#2e6b3f" /><circle cx="400" cy="140" r="17" fill="#2e9e55" /><circle cx="414" cy="150" r="12" fill="#249349" />
+          </g>
+          <!-- grass and road -->
+          <path d="M0 168 H420 V180 H0 Z" fill="#4cc27f" />
+          <path d="M0 176 L420 168 L420 196 L0 210 Z" fill="url(#road)" />
+          <path d="M0 176 L420 168" stroke="#9aa6ad" stroke-width="2" />
+          <path d="M150 190 L420 182" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity=".8" />
+          <!-- the EV auto -->
+          <use href="#evAutoArt" class="ev-auto" x="186" y="78" width="200" height="125" />
+          <!-- white waves -->
+          <path d="M0 160 C 70 186 130 204 210 210 L 0 210 Z" fill="#ffffff" opacity=".55" />
+          <path d="M0 176 C 80 198 160 208 236 206 C 320 204 380 196 420 188 L 420 212 L 0 212 Z" fill="#f3faf6" />
+        </svg>
       </header>
 
       <section class="card">
         <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="login" role="tab">Login</button>
-          <button class="tab" data-tab="register" role="tab">Register</button>
+          <button class="tab active" data-tab="login" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Login</button>
+          <button class="tab" data-tab="register" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>Register</button>
           <span class="tab-indicator"></span>
         </div>
 
         <form id="loginForm" class="form active" novalidate>
           <label class="field">
-            <span class="label">Phone Number</span>
+            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>Phone Number</span>
             <div class="input-wrap">
               <span class="prefix">+91</span>
               <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number" required />
             </div>
           </label>
           <label class="field">
-            <span class="label">Password</span>
+            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Password</span>
             <div class="input-wrap">
               <input type="password" name="password" placeholder="Enter password" required />
-              <button type="button" class="toggle-pw" aria-label="Show password">Show</button>
+              <button type="button" class="toggle-pw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
             </div>
           </label>
-          <a href="#" class="link forgot" id="forgotLink">Forgot password?</a>
+          <a href="#" class="link forgot" id="forgotLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>Forgot password?</a>
           <p class="msg" aria-live="polite"></p>
-          <button type="submit" class="btn">Login</button>
-          <p class="switch">New driver? <a href="#" data-goto="register" class="link">Register here</a></p>
+          <button type="submit" class="btn btn-go">Login<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+          <p class="switch"><span>New driver? <a href="#" data-goto="register" class="link">Register here</a></span></p>
         </form>
 
         <form id="registerForm" class="form" novalidate>
           <label class="field">
-            <span class="label">Phone Number</span>
+            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>Phone Number</span>
             <div class="input-wrap">
               <span class="prefix">+91</span>
               <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Number given to Shishu Mandir" required />
@@ -140,10 +180,10 @@
               <div class="input-wrap locked"><input type="text" name="autoNumber" readonly tabindex="-1" /><span class="suffix">🔒</span></div>
             </label>
             <label class="field">
-              <span class="label">Password</span>
+              <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Password</span>
               <div class="input-wrap">
                 <input type="password" name="password" placeholder="Min 6 characters" required />
-                <button type="button" class="toggle-pw" aria-label="Show password">Show</button>
+                <button type="button" class="toggle-pw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
               </div>
             </label>
             <label class="field">
@@ -152,12 +192,12 @@
             </label>
           </div>
           <p class="msg" aria-live="polite"></p>
-          <button type="submit" class="btn">Create Account</button>
-          <p class="switch">Already registered? <a href="#" data-goto="login" class="link">Login</a></p>
+          <button type="submit" class="btn btn-go">Create Account<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+          <p class="switch"><span>Already registered? <a href="#" data-goto="login" class="link">Login</a></span></p>
         </form>
       </section>
-      <footer class="credit">
-        <p class="credit-copy">&copy; 2026 Shishu Mandir. All rights reserved.</p>
+      <footer class="credit auth-credit">
+        <p class="credit-copy"><svg class="leaf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l9-9"/></svg>&copy; 2026 Shishu Mandir. All rights reserved.</p>
         <p class="credit-dev">Developed &amp; Maintained by <span class="dcs">DCS</span></p>
       </footer>
     </div>

@@ -34,9 +34,9 @@ function toast(text) {
 function busy(btn, on, label) {
   btn.disabled = on;
   if (on) {
-    btn.dataset.label = btn.textContent;
+    btn.dataset.label = btn.innerHTML; // keeps the arrow icon of the sign-in buttons
     btn.textContent = label || "Please wait...";
-  } else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+  } else if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
 }
 
 // In-app confirmation box (browser pop-ups can be blocked on phones)
@@ -88,7 +88,10 @@ $$(".toggle-pw").forEach((btn) =>
     const input = btn.previousElementSibling;
     const show = input.type === "password";
     input.type = show ? "text" : "password";
-    btn.textContent = show ? "Hide" : "Show";
+    if (btn.querySelector("svg")) {
+      btn.classList.toggle("on", show); // eye icon: crossed out while the password is visible
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    } else btn.textContent = show ? "Hide" : "Show";
   })
 );
 $$('input[type="tel"]').forEach((inp) => inp.addEventListener("input", () => (inp.value = inp.value.replace(/\D/g, "").slice(0, 10))));
