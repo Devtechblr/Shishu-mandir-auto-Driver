@@ -64,7 +64,18 @@ body {
 .logo-box { width: 84px; height: 84px; border-radius: 24px; padding: 7px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(4, 60, 32, .3); }
 
 .scene { display: block; width: 100%; height: auto; margin: 4px 0 -2px; }
-.scene .ev-auto { animation: drive 3s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .25)); }
+.scene .ev-auto { animation: drive 3s ease-in-out 2s infinite; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .25)); }
+/* the auto drives in from the right (front first), brakes with a small nod, then idles */
+.auto-arrive { transform-box: fill-box; transform-origin: 30% 100%; animation: arrive 1.7s cubic-bezier(.16, .84, .3, 1) .2s both; }
+@keyframes arrive {
+  0%   { transform: translateX(320px) scale(.86); opacity: 0; }
+  12%  { opacity: 1; }
+  78%  { transform: translateX(-8px) scale(1.01) rotate(-1.2deg); }
+  90%  { transform: translateX(2px) rotate(.4deg); }
+  100% { transform: none; opacity: 1; }
+}
+.speed { opacity: 0; animation: speed 1.7s ease-out .2s both; }
+@keyframes speed { 0%, 55% { opacity: .85; transform: translateX(0); } 100% { opacity: 0; transform: translateX(24px); } }
 .wheel { animation: spin 1.2s linear infinite; }
 @keyframes drive { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -75,7 +86,7 @@ body {
 .leaf.l2 { top: 40px; right: 10%; transform: rotate(30deg); animation-delay: -2.5s; width: 22px; height: 13px; }
 .leaf.l3 { top: 150px; right: 22%; transform: rotate(10deg); animation-delay: -5s; width: 13px; height: 8px; opacity: .7; }
 @keyframes leaf { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 6px 10px; rotate: 18deg; } }
-@media (prefers-reduced-motion: reduce) { .leaf, .scene .ev-auto, .wheel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .leaf, .scene .ev-auto, .auto-arrive, .speed, .wheel { animation: none; } .speed { display: none; } }
 
 .card { margin: -6px 18px 0; padding: 0 2px 8px; position: relative; z-index: 2; }
 

@@ -66,8 +66,16 @@
           <path d="M150 190 L420 182" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity=".8" />
           <!-- the EV auto -->
           <!-- the EV auto photo (transparent background) -->
-          <ellipse cx="300" cy="200" rx="88" ry="6" fill="rgba(0,0,0,.28)" />
-          <image href="images/ev-auto.webp" class="ev-auto" x="214" y="44" width="176" height="158" preserveAspectRatio="xMidYMax meet" />
+          <!-- it drives in from the right, front first, and stops on the road -->
+          <g class="auto-arrive">
+            <g class="speed" stroke="#ffffff" stroke-linecap="round">
+              <path d="M396 112 H440" stroke-width="3" />
+              <path d="M400 136 H452" stroke-width="2.5" />
+              <path d="M394 160 H430" stroke-width="2" />
+            </g>
+            <ellipse cx="300" cy="200" rx="88" ry="6" fill="rgba(0,0,0,.28)" />
+            <image href="images/ev-auto.webp" class="ev-auto" x="214" y="44" width="176" height="158" preserveAspectRatio="xMidYMax meet" />
+          </g>
           <!-- white waves -->
           <path d="M0 160 C 70 186 130 204 210 210 L 0 210 Z" fill="#ffffff" opacity=".55" />
           <path d="M0 176 C 80 198 160 208 236 206 C 320 204 380 196 420 188 L 420 212 L 0 212 Z" fill="#f3faf6" />
