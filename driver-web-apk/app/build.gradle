@@ -16,8 +16,8 @@ android {
         applicationId 'com.shishumandir.driverweb'
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '2.0'
     }
 
     signingConfigs {
@@ -45,5 +45,6 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.core:core:1.13.1'
+    // Trusted Web Activity: opens the web app in Chrome, full screen
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
 }

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Shishu Mandir Driver</string>
+    <string name="launch_url">https://shishu-mandir-app.web.app/?source=apk</string>
+    <!-- must match public/.well-known/assetlinks.json on the website, so the app opens without an address bar -->
+    <string name="asset_statements" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": { \"namespace\": \"web\", \"site\": \"https://shishu-mandir-app.web.app\" } }]
+    </string>
 </resources>
