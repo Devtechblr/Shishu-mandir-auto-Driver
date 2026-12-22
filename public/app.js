@@ -201,6 +201,12 @@ async function enterApp() {
   showPage("home");
   await refreshHome();
   startNotifications();
+  setupPush();
+  // opened by tapping a notification
+  if (new URLSearchParams(location.search).get("open") === "notifications") {
+    history.replaceState(null, "", location.pathname);
+    openNotifications();
+  }
 }
 
 // ---------- notifications (bell at the top) ----------
@@ -297,9 +303,50 @@ function stopNotifications() {
 
 document.addEventListener("visibilitychange", () => !document.hidden && me && loadNotifications());
 
-$("#bellBtn").addEventListener("click", async () => {
+// ---------- push: notices reach the phone even when the app is closed ----------
+function pushAsk() {
+  return fb.pushSupported() && Notification.permission === "default";
+}
+
+async function setupPush() {
+  $("#pushCard").hidden = !pushAsk();
+  if (fb.pushSupported() && Notification.permission === "granted") {
+    try {
+      await fb.savePushToken();
+    } catch (e) {
+      console.warn("push", e);
+    }
+  }
+}
+
+async function turnOnPush() {
+  const p = await Notification.requestPermission();
+  $("#pushCard").hidden = true;
+  $("#notifAllow").hidden = true;
+  if (p !== "granted") return toast("Notifications are off. You can allow them in the phone's settings.");
+  try {
+    await fb.savePushToken();
+    toast("Notifications turned on ✓");
+  } catch (e) {
+    console.warn("push", e);
+    toast("Could not turn on notifications. Please try again.");
+  }
+}
+$("#pushOnBtn").addEventListener("click", turnOnPush);
+$("#pushLaterBtn").addEventListener("click", () => ($("#pushCard").hidden = true));
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", (e) => {
+    if (!me) return;
+    if (e.data?.type === "push") loadNotifications();
+    if (e.data?.type === "open-notifications") openNotifications();
+  });
+}
+
+async function openNotifications() {
   renderNotifications();
-  $("#notifAllow").hidden = !("Notification" in window) || Notification.permission !== "default";
+  $("#notifAllow").hidden = !pushAsk();
   $("#notifDialog").showModal();
   if (notifItems.some((n) => n.unread)) {
     try {
@@ -307,21 +354,19 @@ $("#bellBtn").addEventListener("click", async () => {
     } catch {}
     setBadge(0);
   }
-});
+}
+$("#bellBtn").addEventListener("click", openNotifications);
 // when the list is closed, the ones just read stop looking new
 $("#notifDialog").addEventListener("close", () => {
   notifItems = notifItems.map((n) => ({ ...n, unread: false }));
 });
 
-$("#notifAllowBtn").addEventListener("click", async () => {
-  const p = await Notification.requestPermission();
-  $("#notifAllow").hidden = true;
-  toast(p === "granted" ? "Notifications turned on ✓" : "Notifications are off");
-});
+$("#notifAllowBtn").addEventListener("click", turnOnPush);
 
-function signOut() {
+async function signOut() {
   stopNotifications();
   me = null;
+  await fb.removePushToken();
   fb.logout().catch(() => {});
   showScreen("authScreen");
   showTab("login");

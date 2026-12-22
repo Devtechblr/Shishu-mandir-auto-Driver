@@ -235,6 +235,15 @@ body {
 .notif-body { font-size: 13px; color: #2c4a38; margin-top: 2px; line-height: 1.45; }
 .notif-time { font-size: 11px; color: var(--muted); margin-top: 4px; }
 .notif-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 4px; }
+.push-card { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; padding: 14px; border-radius: 16px;
+  background: linear-gradient(135deg, #e9f9f0, #ffffff); border: 1px solid #c9eed9; box-shadow: 0 6px 18px rgba(11, 138, 76, .08); }
+.push-card[hidden] { display: none; }
+.push-icon { font-size: 22px; line-height: 1; padding-top: 2px; }
+.push-title { font-weight: 700; color: #0b5e35; }
+.push-body { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.push-actions { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
+.push-on { border: 0; border-radius: 10px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #14a862, #0b8a4c); cursor: pointer; }
 .notif-allow { font-size: 13px; color: var(--muted); background: var(--bg); border-radius: 12px; padding: 10px 12px; }
 
 .avatar {
