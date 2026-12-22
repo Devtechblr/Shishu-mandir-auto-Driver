@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f9d58" />
+  <meta name="theme-color" content="#0b8a4c" />
   <title>Shishu Mandir Autos</title>
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <!-- installable app (Add to Home screen) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SM Driver" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -183,6 +188,18 @@
 
       <!-- ---------- HOME ---------- -->
       <section class="page active" id="page-home">
+        <!-- asks once to allow notifications on this phone -->
+        <div class="push-card" id="pushCard" hidden>
+          <span class="push-icon" aria-hidden="true">🔔</span>
+          <div class="push-text">
+            <p class="push-title">Turn on notifications</p>
+            <p class="push-body">Get notices and messages from the office even when the app is closed.</p>
+            <div class="push-actions">
+              <button type="button" class="push-on" id="pushOnBtn">Turn on</button>
+              <button type="button" class="link-btn" id="pushLaterBtn">Later</button>
+            </div>
+          </div>
+        </div>
         <div class="box earn-box">
         <div class="section-head first">
           <h4 class="section-title">My Earnings</h4>

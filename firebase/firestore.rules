@@ -155,6 +155,20 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
+      // Phones that get push notifications for this driver; the id is the phone's push token.
+      // Only the driver's own app adds or removes them; the server functions read them.
+      match /devices/{token} {
+        allow create, update: if signedIn()
+          && request.auth.uid == uid
+          && token.size() > 20 && token.size() <= 400
+          && request.resource.data.keys().hasOnly(['token', 'agent', 'updatedAt'])
+          && request.resource.data.token == token
+          && request.resource.data.agent is string && request.resource.data.agent.size() <= 300
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if signedIn() && request.auth.uid == uid;
+        allow read: if false;
+      }
+
       // Daily entries: one per date, cannot be changed or deleted after submitting
       match /entries/{date} {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin());

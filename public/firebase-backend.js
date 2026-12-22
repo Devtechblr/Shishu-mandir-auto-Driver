@@ -31,6 +31,7 @@ import {
   setDoc,
   addDoc,
   updateDoc,
+  deleteDoc,
   collection,
   query,
   where,
@@ -310,6 +311,45 @@ export async function listNotifications(today) {
   } catch (e) {
     throw friendly(e);
   }
+}
+
+// ---------- push notifications (arrive even when the app is closed) ----------
+const MESSAGING = "https://www.gstatic.com/firebasejs/13.5.0/firebase-messaging.js";
+
+export function pushSupported() {
+  return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+}
+
+// Gets this phone's push address from Firebase and stores it under the driver, so the server can reach the phone.
+export async function savePushToken() {
+  const uid = auth.currentUser?.uid;
+  if (!uid || !pushSupported() || Notification.permission !== "granted") return false;
+  const { getMessaging, getToken, isSupported } = await import(MESSAGING);
+  if (!(await isSupported())) return false;
+  const reg = await navigator.serviceWorker.register("sw.js");
+  await navigator.serviceWorker.ready;
+  const token = await getToken(getMessaging(app), { serviceWorkerRegistration: reg });
+  if (!token) return false;
+  localStorage.setItem("pushToken", token);
+  await setDoc(doc(db, "drivers", uid, "devices", token), {
+    token,
+    agent: navigator.userAgent.slice(0, 300),
+    updatedAt: serverTimestamp(),
+  });
+  return true;
+}
+
+// On sign-out the phone stops getting this driver's notifications.
+export async function removePushToken() {
+  const token = localStorage.getItem("pushToken");
+  const uid = auth.currentUser?.uid;
+  localStorage.removeItem("pushToken");
+  if (!token || !uid) return;
+  try {
+    await deleteDoc(doc(db, "drivers", uid, "devices", token));
+    const { getMessaging, deleteToken } = await import(MESSAGING);
+    await deleteToken(getMessaging(app));
+  } catch {}
 }
 
 export async function markNotificationsSeen(today) {
