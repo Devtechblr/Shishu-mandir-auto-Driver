@@ -69,6 +69,32 @@ service cloud.firestore {
       return string(t.year()) + '-' + (t.month() < 10 ? '0' : '') + string(t.month())
         + '-' + (t.day() < 10 ? '0' : '') + string(t.day());
     }
+    // Date lock: drivers add entries for today only, unless the Super Admin has unlocked past days
+    // (settings/dateLock: unlocked, fromDate 'YYYY-MM-DD', until timestamp, drivers [uid] - empty = all drivers).
+    function pastOpen(uid, date) {
+      let lockPath = /databases/$(database)/documents/settings/dateLock;
+      let lock = get(lockPath).data;
+      return date < todayIndia()
+        && exists(lockPath)
+        && lock.unlocked == true
+        && request.time < lock.until
+        && date >= lock.fromDate
+        && (lock.drivers.size() == 0 || uid in lock.drivers);
+    }
+    function entryDateOk(uid, date) {
+      return date == todayIndia() || pastOpen(uid, date);
+    }
+
+    function goodDateLock(d) {
+      return d.keys().hasOnly(['unlocked', 'fromDate', 'until', 'drivers', 'updatedBy', 'updatedAt'])
+        && d.unlocked is bool
+        && d.fromDate is string && d.fromDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.until is timestamp
+        && d.drivers is list && d.drivers.size() <= 500
+        && d.updatedBy == request.auth.uid
+        && d.updatedAt == request.time;
+    }
+
     function onlyChanges(keys) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
@@ -144,11 +170,13 @@ service cloud.firestore {
         && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'notifSeenAt', 'reminderSeen', 'meter', 'meterDate'])
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['meter', 'meterDate'])
-            || (request.resource.data.meterDate == todayIndia()
+            || (request.resource.data.meterDate is string
+                && request.resource.data.meterDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                && entryDateOk(uid, request.resource.data.meterDate)
                 && request.resource.data.meter is number
                 && (!('meter' in resource.data) || request.resource.data.meter > resource.data.meter)
-                && !exists(/databases/$(database)/documents/drivers/$(uid)/entries/$(todayIndia()))
-                && getAfter(/databases/$(database)/documents/drivers/$(uid)/entries/$(todayIndia())).data.meterEnd
+                && !exists(/databases/$(database)/documents/drivers/$(uid)/entries/$(request.resource.data.meterDate))
+                && getAfter(/databases/$(database)/documents/drivers/$(uid)/entries/$(request.resource.data.meterDate)).data.meterEnd
                      == request.resource.data.meter))
         && validName(request.resource.data.name)
         && (!('notifSeenAt' in request.resource.data) || request.resource.data.notifSeenAt is timestamp)
@@ -183,7 +211,8 @@ service cloud.firestore {
         allow read: if false;
       }
 
-      // Daily entries: one per date, only for today (India time), cannot be changed or deleted after submitting.
+      // Daily entries: one per date, only for today (India time) unless the Super Admin unlocked past days;
+      // cannot be changed or deleted after submitting.
       // The driver types the new total km (meterEnd); km run = meterEnd - meterStart (the total so far).
       // meterStart must be the total saved with the last entry. Before that (no 'meter' saved yet) the app
       // uses the sum of the driver's km so far.
@@ -191,7 +220,8 @@ service cloud.firestore {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
         allow create: if signedIn()
           && request.auth.uid == uid
-          && date == todayIndia()
+          && date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && entryDateOk(uid, date)
           && request.resource.data.keys().hasOnly(['date', 'km', 'earnings', 'photoPath', 'createdAt', 'meterStart', 'meterEnd'])
           && request.resource.data.date == date
           && request.resource.data.meterStart is number && request.resource.data.meterStart >= 0
@@ -241,17 +271,19 @@ service cloud.firestore {
 
     // settings/owner: who the first Super Admin is (written once)   settings/org: organization e-mail
     match /settings/{id} {
-      allow get: if id == 'owner' || isAdmin();
+      allow get: if id == 'owner' || isAdmin() || (id == 'dateLock' && signedIn());
       allow list: if isAdmin();
       allow create: if (id == 'owner'
           && signedIn()
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.keys().hasOnly(['uid', 'createdAt']))
         || (id == 'counters' && canRegister() && request.resource.data.registrationSeq == 1)
-        || (id != 'owner' && id != 'counters' && isSuper());
+        || (id != 'owner' && id != 'counters' && id != 'dateLock' && isSuper())
+        || (id == 'dateLock' && isSuper() && goodDateLock(request.resource.data));
       allow update: if (id == 'counters' && canRegister()
           && request.resource.data.registrationSeq == resource.data.registrationSeq + 1)
-        || (id != 'owner' && id != 'counters' && isSuper());
+        || (id != 'owner' && id != 'counters' && id != 'dateLock' && isSuper())
+        || (id == 'dateLock' && isSuper() && goodDateLock(request.resource.data));
       allow delete: if false;
     }
 

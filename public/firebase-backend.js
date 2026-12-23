@@ -99,6 +99,21 @@ export function firstSession() {
   });
 }
 
+// settings/dateLock, set by the Super Admin: { unlocked, fromDate, until, drivers: [uid] (empty = all) }.
+// Returns { fromDate, until (ms) } when this driver may add past days now, else null.
+async function loadDateLock(uid) {
+  try {
+    const snap = await getDoc(doc(db, "settings", "dateLock"));
+    const l = snap.exists() ? snap.data() : null;
+    const until = l?.until?.toMillis ? l.until.toMillis() : 0;
+    if (!l || l.unlocked !== true || until <= Date.now() || typeof l.fromDate !== "string") return null;
+    if (Array.isArray(l.drivers) && l.drivers.length && !l.drivers.includes(uid)) return null;
+    return { fromDate: l.fromDate, until };
+  } catch {
+    return null; // can't read it: today only
+  }
+}
+
 export async function loadProfile() {
   const user = auth.currentUser;
   if (!user) throw userError("Please login again");
@@ -106,7 +121,7 @@ export async function loadProfile() {
     const snap = await getDoc(doc(db, "drivers", user.uid));
     if (!snap.exists()) throw userError("Profile not found");
     const d = snap.data();
-    const all = await listEntries(null);
+    const [all, dateLock] = await Promise.all([listEntries(null), loadDateLock(user.uid)]);
     return {
       id: user.uid,
       name: d.name,
@@ -121,6 +136,8 @@ export async function loadProfile() {
       // the last km meter reading (null until the first entry with a reading)
       meter: typeof d.meter === "number" ? d.meter : null,
       meterDate: d.meterDate || "",
+      // past days the Super Admin unlocked for this driver (null = today only)
+      dateLock,
     };
   } catch (e) {
     throw friendly(e);

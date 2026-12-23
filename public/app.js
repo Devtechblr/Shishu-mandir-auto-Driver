@@ -396,11 +396,40 @@ const entryForm = $("#entryForm");
 let photoData = null;
 let monthCache = {}; // month -> entries
 
+// Past days the Super Admin has unlocked for this driver right now (null = today only)
+function openPast() {
+  const l = me?.dateLock;
+  return l && l.until > Date.now() && l.fromDate < indiaDate() ? l : null;
+}
+function dateAllowed(d) {
+  const today = indiaDate();
+  if (d === today) return true;
+  const l = openPast();
+  return !!l && d >= l.fromDate && d < today;
+}
+
+function showDateHint() {
+  const l = openPast();
+  const hint = $("#dateHint");
+  hint.classList.toggle("open", !!l);
+  hint.textContent = l
+    ? t("pastOpen", { from: prettyDate(l.fromDate), until: new Date(l.until).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) })
+    : t("todayOnly");
+}
+
 function resetEntryForm() {
   entryForm.reset();
-  entryForm.date.value = indiaDate();
-  entryForm.date.min = indiaDate();
-  entryForm.date.max = indiaDate();
+  const today = indiaDate();
+  const l = openPast();
+  entryForm.date.value = today;
+  entryForm.date.min = l ? l.fromDate : today;
+  entryForm.date.max = today;
+  // locked: the date is fixed to today; unlocked: the driver picks a day
+  entryForm.date.readOnly = !l;
+  entryForm.date.tabIndex = l ? 0 : -1;
+  entryForm.date.closest(".input-wrap").classList.toggle("locked", !l);
+  entryForm.date.closest(".input-wrap").querySelector(".suffix").textContent = l ? "🔓" : "🔒";
+  showDateHint();
   clearPhoto();
   setMsg(entryForm, "");
   updateMeterInfo();
@@ -546,11 +575,11 @@ function updateEntryState() {
   const today = indiaDate();
   $("#todayPill").textContent = d === today ? t("today") : d ? prettyDate(d) : "";
   const month = d.slice(0, 7);
-  const existing = (monthCache[month] || []).find((e) => e.date === d);
+  const existing = (monthCache[month] || me?.entries || []).find((e) => e.date === d);
   const btn = $("#entrySubmit");
   if (existing) {
     btn.disabled = true;
-    btn.textContent = t("alreadySubmitted");
+    btn.textContent = t(d === today ? "alreadySubmitted" : "dayDone");
   } else {
     btn.disabled = false;
     btn.textContent = t("submitEntry");
@@ -566,11 +595,14 @@ entryForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = entryForm;
   const earnings = f.earnings.value;
-  const date = indiaDate();
-  if (f.date.value !== date) {
+  const date = f.date.value;
+  if (!dateAllowed(date)) {
+    me = await fb.loadProfile().catch(() => me); // the Super Admin may have locked it meanwhile
     resetEntryForm();
+    updateEntryState();
     return setMsg(f, t("errNotToday"));
   }
+  if ((me?.entries || []).some((e) => e.date === date)) return setMsg(f, t("dayDone"));
   const start = kmSoFar();
   const end = readKm(f.meter.value);
   if (end == null || end < 0) return setMsg(f, t("errMeter"));
@@ -803,6 +835,7 @@ function refreshLanguage() {
     const active = $(".nav-item.active")?.dataset.page || "home";
     if (active === "home") $("#topHello").textContent = t("hello", { name: me.name.split(" ")[0] });
     updateEntryState();
+    showDateHint();
   }
 }
 $$("select.lang-pick").forEach((sel) =>
