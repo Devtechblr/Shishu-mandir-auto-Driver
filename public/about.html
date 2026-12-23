@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b8a4c" />
+  <title>About the App · Shishu Mandir Driver</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <style>
+    :root { --green: #0b8a4c; --ink: #1d2b23; --muted: #5d6f64; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); line-height: 1.65; background: #f5fbf8; }
+    header { background: linear-gradient(180deg, #075c35, #14a862); color: #fff; padding: 28px 20px 30px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 56px; height: 56px; border-radius: 16px; background: #fff; padding: 5px; }
+    h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+    header p { margin: 4px 0 0; opacity: .9; font-size: 14px; }
+    main { padding: 24px 20px 40px; }
+    .card { background: #fff; border-radius: 18px; padding: 22px 22px 8px; box-shadow: 0 8px 24px rgba(11, 138, 76, .08); }
+    h2 { font-size: 18px; color: var(--green); margin: 22px 0 6px; }
+    h2:first-child { margin-top: 0; }
+    p, li { font-size: 15px; }
+    ul { padding-left: 20px; margin: 6px 0 14px; }
+    li { margin: 4px 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: var(--green); font-weight: 600; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 30px; }
+  </style>
+  <style>
+    nav.pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 0 20px 14px; font-size: 14px; }
+    nav.pages a[aria-current] { color: var(--ink); text-decoration: none; }
+    ol { padding-left: 20px; margin: 6px 0 14px; }
+    details { border-top: 1px solid #e3efe8; padding: 10px 0; }
+    details:last-of-type { border-bottom: 1px solid #e3efe8; margin-bottom: 14px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+    details p, details ul { margin: 8px 0 2px; }
+    .contact { background: #eaf7f0; border-radius: 14px; padding: 14px 16px; margin: 8px 0 16px; }
+    .contact p { margin: 4px 0; }
+    .back { display: inline-block; margin: 0 0 14px; }
+    .pill { display: inline-block; background: #eaf7f0; color: var(--green); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <img src="images/logo.png" alt="Shishu Mandir logo" />
+      <div>
+        <h1>About the App</h1>
+        <p>Shishu Mandir Driver · Version 2.1</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="./">← Back to the app</a>
+    <div class="card">
+
+      <p><span class="pill">Where liberation is awakening!</span></p>
+      <h2>What is Shishu Mandir Driver?</h2>
+      <p>Shishu Mandir supports women drivers with electric auto rickshaws. The Shishu Mandir Driver app is their daily
+        companion: drivers record the kilometers they run and the money they earn, with a photo of the km meter, and see how
+        their work grows over time.</p>
+
+      <h2>What you can do in the app</h2>
+      <ul>
+        <li>Add your daily entry: total km reading, earnings and a meter photo.</li>
+        <li>See your earnings, kilometers and days worked for each month and in total.</li>
+        <li>Look back at every entry and photo in <b>History</b>.</li>
+        <li>Get notices and messages from the Shishu Mandir office, and a daily reminder.</li>
+        <li>Use the app in English, ಕನ್ನಡ, తెలుగు or हिन्दी.</li>
+      </ul>
+
+      <h2>Safe and simple</h2>
+      <ul>
+        <li>Only drivers approved by Shishu Mandir can sign up.</li>
+        <li>Your information is stored securely in India, and only you and the Shishu Mandir office can see it.</li>
+        <li>No advertising and no charges.</li>
+      </ul>
+
+      <h2>App details</h2>
+      <ul>
+        <li><b>Version</b>: 2.1</li>
+        <li><b>Android package</b>: com.shishumandir.driverweb</li>
+        <li><b>Website</b>: <a href="https://shishu-mandir-app.web.app">shishu-mandir-app.web.app</a></li>
+        <li><b>Run by</b>: Shishu Mandir</li>
+        <li><b>Developed &amp; maintained by</b>: DCS</li>
+      </ul>
+
+      <h2>More</h2>
+      <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> ·
+        <a href="help.html">Help &amp; Support</a></p>
+    </div>
+  </main>
+
+  <nav class="pages" aria-label="More pages">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="help.html">Help &amp; Support</a>
+    <a href="about.html" aria-current="page">About the App</a>
+  </nav>
+  <footer>© 2026 Shishu Mandir. All rights reserved. · Developed &amp; Maintained by DCS</footer>
+</body>
+</html>

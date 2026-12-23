@@ -621,3 +621,8 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
   #authScreen .hero { padding-top: calc(48px + env(safe-area-inset-top)); }
   .lang-wrap { right: auto; left: 12px; }
 }
+
+/* links that look like menu rows / buttons (Terms, Delete account request) */
+a.menu-item { text-decoration: none; }
+a.btn { display: block; text-align: center; text-decoration: none; }
+.policy a.policy-link, .about-links a { color: var(--green-dark); font-weight: 700; text-decoration: none; }

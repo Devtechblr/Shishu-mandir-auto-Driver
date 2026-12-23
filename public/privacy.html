@@ -27,6 +27,19 @@
     a { color: var(--green); font-weight: 600; }
     footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 30px; }
   </style>
+  <style>
+    nav.pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 0 20px 14px; font-size: 14px; }
+    nav.pages a[aria-current] { color: var(--ink); text-decoration: none; }
+    ol { padding-left: 20px; margin: 6px 0 14px; }
+    details { border-top: 1px solid #e3efe8; padding: 10px 0; }
+    details:last-of-type { border-bottom: 1px solid #e3efe8; margin-bottom: 14px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+    details p, details ul { margin: 8px 0 2px; }
+    .contact { background: #eaf7f0; border-radius: 14px; padding: 14px 16px; margin: 8px 0 16px; }
+    .contact p { margin: 4px 0; }
+    .back { display: inline-block; margin: 0 0 14px; }
+    .pill { display: inline-block; background: #eaf7f0; color: var(--green); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+  </style>
 </head>
 <body>
   <header>
@@ -34,12 +47,13 @@
       <img src="images/logo.png" alt="Shishu Mandir logo" />
       <div>
         <h1>Privacy Policy</h1>
-        <p>Shishu Mandir Driver app · Last updated 22 December 2026</p>
+        <p>Shishu Mandir Driver app · Last updated 23 December 2026</p>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <a class="back" href="./">← Back to the app</a>
     <div class="card">
       <h2>Who we are</h2>
       <p>The Shishu Mandir Driver app (Android package <b>com.shishumandir.driverweb</b> and the website
@@ -88,9 +102,27 @@
       <ul>
         <li>You can change your name and password in the app.</li>
         <li>You can turn notifications off at any time in your phone's settings.</li>
-        <li>You can ask to see, correct or delete your account and data by writing to the email below. Records the
-          office must keep by law may be kept for that time.</li>
+        <li>You can ask to see or correct your data by writing to the email below.</li>
+        <li>You can ask for your account and data to be deleted at any time: see <a href="#delete-account">Delete your account</a>.</li>
       </ul>
+
+      <h2 id="delete-account">Delete your account</h2>
+      <p>You can ask for your Shishu Mandir Driver account and its data to be deleted in either of these ways:</p>
+      <ol>
+        <li><b>In the app:</b> open <b>Profile → Delete account</b> and tap <b>Send delete request</b>. This opens an email to
+          us with your details filled in; send it.</li>
+        <li><b>By email:</b> write to <a href="mailto:admin@devcreationsblr.com?subject=Delete%20my%20Shishu%20Mandir%20Driver%20account&amp;body=Please%20delete%20my%20Shishu%20Mandir%20Driver%20account.%0AName%3A%20%0AMobile%20number%3A%20%0AAuto%20number%3A%20">admin@devcreationsblr.com</a> with the subject
+          “Delete my account”, and give your name, mobile number and auto number.</li>
+      </ol>
+      <p>We check that the request comes from the account's owner (for example by calling the registered mobile number), then:</p>
+      <ul>
+        <li><b>We delete:</b> your sign-in account, your profile (name, mobile number, auto number), your km meter photos,
+          your notifications and your phones' push addresses.</li>
+        <li><b>We may keep:</b> the daily kilometer and earnings records that Shishu Mandir must keep for its programme,
+          payment and legal records, only as long as needed, and no longer linked to an app account.</li>
+      </ul>
+      <p>Deletion is usually done within 30 days of the request. Once deleted, the account cannot be restored; to use the app
+        again, you would need to sign up again with a number approved by Shishu Mandir.</p>
 
       <h2>Children</h2>
       <p>The app is meant only for adult drivers approved by Shishu Mandir. It is not meant for children.</p>
@@ -104,6 +136,12 @@
     </div>
   </main>
 
+  <nav class="pages" aria-label="More pages">
+    <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="help.html">Help &amp; Support</a>
+    <a href="about.html">About the App</a>
+  </nav>
   <footer>© 2026 Shishu Mandir. All rights reserved. · Developed &amp; Maintained by DCS</footer>
 </body>
 </html>
