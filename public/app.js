@@ -1,5 +1,6 @@
 // Shishu Mandir Autos - Driver app (data in Firebase, same as the Android app)
 import * as fb from "./firebase-backend.js";
+import { t, applyLang, setLang } from "./i18n.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -11,6 +12,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const num = (n) => Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 1 });
 const localDate = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+// today in India: daily entries can only be made for this date (the server checks the same)
+const indiaDate = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 const thisMonth = () => localDate().slice(0, 7);
 const prettyDate = (s) => new Date(s + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const prettyMonth = (m) => new Date(m + "-01T00:00:00").toLocaleDateString("en-IN", { month: "long", year: "numeric" });
@@ -80,7 +83,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.ta
 $$("[data-goto]").forEach((a) => a.addEventListener("click", (e) => (e.preventDefault(), showTab(a.dataset.goto))));
 $("#forgotLink").addEventListener("click", (e) => {
   e.preventDefault();
-  setMsg($("#loginForm"), "Please contact the Shishu Mandir office to reset your password.", true);
+  setMsg($("#loginForm"), t("forgotMsg"), true);
 });
 
 $$(".toggle-pw").forEach((btn) =>
@@ -100,9 +103,9 @@ $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target;
   const btn = $("button[type=submit]", f);
-  if (!/^[6-9]\d{9}$/.test(f.phone.value)) return setMsg(f, "Enter a valid 10-digit phone number");
-  if (!f.password.value) return setMsg(f, "Enter your password");
-  busy(btn, true, "Logging in...");
+  if (!/^[6-9]\d{9}$/.test(f.phone.value)) return setMsg(f, t("errPhone"));
+  if (!f.password.value) return setMsg(f, t("errPassword"));
+  busy(btn, true, t("loggingIn"));
   try {
     me = await fb.login(f.phone.value, f.password.value);
     f.reset();
@@ -130,7 +133,7 @@ function resetRegister() {
   foundPhone = null;
   $("#regDetails").hidden = true;
   regBtn.disabled = true;
-  setLookup("Enter your phone number to find your details");
+  setLookup(t("lookupFirst"));
 }
 resetRegister();
 
@@ -184,7 +187,7 @@ const pageTitles = { home: null, history: "My History", profile: "My Profile" };
 function showPage(name) {
   $$(".page").forEach((p) => p.classList.toggle("active", p.id === "page-" + name));
   $$(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.page === name));
-  $("#topHello").textContent = name === "home" ? `Hello, ${me.name.split(" ")[0]} 👋` : "Shishu Mandir";
+  $("#topHello").textContent = name === "home" ? t("hello", { name: me.name.split(" ")[0] }) : "Shishu Mandir";
   $("#topTitle").textContent = pageTitles[name] || "Shishu Mandir";
   window.scrollTo(0, 0);
   if (name === "history") loadHistory();
@@ -384,10 +387,12 @@ let monthCache = {}; // month -> entries
 
 function resetEntryForm() {
   entryForm.reset();
-  entryForm.date.value = localDate();
-  entryForm.date.max = localDate();
+  entryForm.date.value = indiaDate();
+  entryForm.date.min = indiaDate();
+  entryForm.date.max = indiaDate();
   clearPhoto();
   setMsg(entryForm, "");
+  updateMeterInfo();
 }
 
 function clearPhoto() {
@@ -472,7 +477,7 @@ entryForm.photo.addEventListener("change", async () => {
   if (!file) return;
   if (file.type && !file.type.startsWith("image/")) {
     entryForm.photo.value = "";
-    return setMsg(entryForm, "Please take a photo of the km meter.");
+    return setMsg(entryForm, t("errPhoto"));
   }
   $("#photoEmpty").hidden = true;
   $("#photoBusy").hidden = false;
@@ -481,7 +486,7 @@ entryForm.photo.addEventListener("change", async () => {
     if ($("#photoPreview").src.startsWith("blob:")) URL.revokeObjectURL($("#photoPreview").src);
     $("#photoPreview").src = URL.createObjectURL(photoData);
     $("#photoPreview").hidden = false;
-    $("#photoSize").textContent = "Photo ready · " + kb(photoData.size);
+    $("#photoSize").textContent = t("photoReady", { size: kb(photoData.size) });
     $("#photoSize").hidden = false;
     setMsg(entryForm, "");
   } catch (err) {
@@ -494,20 +499,57 @@ entryForm.photo.addEventListener("change", async () => {
 
 entryForm.date.addEventListener("change", updateEntryState);
 
+// ---------- km meter reading ----------
+// The driver types the number on the km meter. It must be above the last saved reading (me.meter);
+// the km run today = this reading - the last one. The very first time there is no last reading,
+// so the driver also types the reading at the start of the day.
+const readInt = (v) => (v === "" || v == null ? null : Number(v));
+
+function meterStartValue() {
+  return me?.meter != null ? me.meter : readInt(entryForm.meterStart.value);
+}
+
+function updateMeterInfo() {
+  if (!me) return;
+  const first = me.meter == null;
+  $("#startField").hidden = !first;
+  entryForm.meterStart.required = first;
+  entryForm.meter.min = first ? 0 : me.meter + 1;
+  entryForm.meter.placeholder = first ? "0" : t("above", { n: num(me.meter) });
+  const info = $("#meterInfo");
+  const start = meterStartValue();
+  const now = readInt(entryForm.meter.value);
+  info.hidden = false;
+  info.classList.remove("bad");
+  if (now != null && start != null && Number.isInteger(now) && Number.isInteger(start)) {
+    if (now > start) {
+      info.innerHTML = t("meterRun", { km: num(now - start), from: num(start), to: num(now) });
+      return;
+    }
+    info.classList.add("bad");
+    info.innerHTML = t("meterBelow", { n: num(start) });
+    return;
+  }
+  info.innerHTML = first ? esc(t("meterFirst")) : t("meterLast", { n: num(me.meter), date: esc(prettyDate(me.meterDate)) });
+}
+entryForm.meter.addEventListener("input", updateMeterInfo);
+entryForm.meterStart.addEventListener("input", updateMeterInfo);
+
 function updateEntryState() {
   const d = entryForm.date.value;
-  const today = localDate();
-  $("#todayPill").textContent = d === today ? "Today" : d ? prettyDate(d) : "Choose date";
+  const today = indiaDate();
+  $("#todayPill").textContent = d === today ? t("today") : d ? prettyDate(d) : "";
   const month = d.slice(0, 7);
   const existing = (monthCache[month] || []).find((e) => e.date === d);
   const btn = $("#entrySubmit");
   if (existing) {
     btn.disabled = true;
-    btn.textContent = "Already submitted for this date";
+    btn.textContent = t("alreadySubmitted");
   } else {
     btn.disabled = false;
-    btn.textContent = "Submit Entry";
+    btn.textContent = t("submitEntry");
   }
+  updateMeterInfo();
   // Today's done banner
   const todayEntry = (monthCache[today.slice(0, 7)] || []).find((e) => e.date === today);
   $("#todayDone").hidden = !todayEntry;
@@ -517,25 +559,32 @@ function updateEntryState() {
 entryForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = entryForm;
-  const km = f.km.value;
   const earnings = f.earnings.value;
-  if (!f.date.value) return setMsg(f, "Choose the date");
-  if (km === "" || Number(km) < 0) return setMsg(f, "Enter the kilometers you ran");
-  if (Number(km) > 1000) return setMsg(f, "Kilometers look too high. Please check.");
-  if (earnings === "" || Number(earnings) < 0) return setMsg(f, "Enter how much you earned");
-  if (!photoData) return setMsg(f, "Please take a photo of the km meter");
+  const date = indiaDate();
+  if (f.date.value !== date) {
+    resetEntryForm();
+    return setMsg(f, t("errNotToday"));
+  }
+  const start = meterStartValue();
+  const end = readInt(f.meter.value);
+  if (me.meter == null && (start == null || !Number.isInteger(start) || start < 0)) return setMsg(f, t("errMeterStart"));
+  if (end == null || !Number.isInteger(end) || end < 0) return setMsg(f, t("errMeter"));
+  if (end <= start) return setMsg(f, t("errMeterLow", { n: num(start) }));
+  if (end - start > 1000) return setMsg(f, t("errMeterHigh"));
+  if (earnings === "" || Number(earnings) < 0) return setMsg(f, t("errEarnings"));
+  if (!photoData) return setMsg(f, t("errPhoto"));
   const ok = await askConfirm(
-    "Submit this entry?",
-    `${prettyDate(f.date.value)}\n${num(km)} km  ·  ${money(earnings)}\n\nYou cannot change it later.`,
-    "Submit"
+    t("confirmTitle"),
+    t("confirmBody", { date: prettyDate(date), from: num(start), to: num(end), km: num(end - start), money: money(earnings) }),
+    t("submit")
   );
   if (!ok) return;
 
   const btn = $("#entrySubmit");
-  busy(btn, true, "Submitting...");
+  busy(btn, true, t("submitting"));
   try {
-    await fb.addEntry({ date: f.date.value, km: Math.round(Number(km) * 10) / 10, earnings: Math.round(Number(earnings) * 100) / 100, photo: photoData });
-    toast("Entry submitted ✓");
+    await fb.addEntry({ date, meterStart: start, meterEnd: end, earnings: Math.round(Number(earnings) * 100) / 100, photo: photoData });
+    toast(t("entrySubmitted"));
     monthCache = {};
     resetEntryForm();
     me = await fb.loadProfile();
@@ -740,3 +789,23 @@ $("#passwordForm").addEventListener("submit", async (e) => {
   }
   showScreen("authScreen");
 })();
+
+// ---------- language (English, ಕನ್ನಡ, తెలుగు, हिन्दी) ----------
+function refreshLanguage() {
+  applyLang();
+  if (!foundPhone) setLookup(t("lookupFirst"));
+  if (me && $("#mainScreen").classList.contains("active")) {
+    const active = $(".nav-item.active")?.dataset.page || "home";
+    if (active === "home") $("#topHello").textContent = t("hello", { name: me.name.split(" ")[0] });
+    updateEntryState();
+  }
+}
+$$("select.lang-pick").forEach((sel) =>
+  sel.addEventListener("change", () => {
+    setLang(sel.value);
+    refreshLanguage();
+  })
+);
+// the language picker inside a Profile menu row must not open anything else
+$$(".lang-item").forEach((row) => row.addEventListener("click", (e) => e.stopPropagation()));
+refreshLanguage();

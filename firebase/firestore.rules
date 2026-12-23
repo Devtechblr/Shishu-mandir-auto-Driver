@@ -63,6 +63,12 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/applications/$(request.resource.data.applicationId)).data.registrationNumber
           == request.resource.data.registrationNumber;
     }
+    // today's date in India ("YYYY-MM-DD"); daily entries can only be made for this day
+    function todayIndia() {
+      let t = request.time + duration.value(330, 'm');
+      return string(t.year()) + '-' + (t.month() < 10 ? '0' : '') + string(t.month())
+        + '-' + (t.day() < 10 ? '0' : '') + string(t.day());
+    }
     function onlyChanges(keys) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
@@ -132,10 +138,18 @@ service cloud.firestore {
         && request.resource.data.autoNumber == approved(request.resource.data.phone).autoNumber
         && validName(request.resource.data.name)
         && request.resource.data.createdAt == request.time;
-      // the driver can change their name, and mark notifications as read
+      // the driver can change their name, and mark notifications as read.
+      // meter / meterDate (the last km meter reading) move forward only together with that day's entry
       allow update: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'notifSeenAt', 'reminderSeen'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'notifSeenAt', 'reminderSeen', 'meter', 'meterDate'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['meter', 'meterDate'])
+            || (request.resource.data.meterDate == todayIndia()
+                && request.resource.data.meter is int
+                && (!('meter' in resource.data) || request.resource.data.meter > resource.data.meter)
+                && !exists(/databases/$(database)/documents/drivers/$(uid)/entries/$(todayIndia()))
+                && getAfter(/databases/$(database)/documents/drivers/$(uid)/entries/$(todayIndia())).data.meterEnd
+                     == request.resource.data.meter))
         && validName(request.resource.data.name)
         && (!('notifSeenAt' in request.resource.data) || request.resource.data.notifSeenAt is timestamp)
         && (!('reminderSeen' in request.resource.data)
@@ -169,16 +183,25 @@ service cloud.firestore {
         allow read: if false;
       }
 
-      // Daily entries: one per date, cannot be changed or deleted after submitting
+      // Daily entries: one per date, only for today (India time), cannot be changed or deleted after submitting.
+      // The driver types the km meter reading; km run = this reading - the last one (meterStart).
+      // meterStart must be the reading saved with the last entry; only the very first entry types its own.
       match /entries/{date} {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
         allow create: if signedIn()
           && request.auth.uid == uid
-          && date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-          && request.resource.data.keys().hasOnly(['date', 'km', 'earnings', 'photoPath', 'createdAt'])
+          && date == todayIndia()
+          && request.resource.data.keys().hasOnly(['date', 'km', 'earnings', 'photoPath', 'createdAt', 'meterStart', 'meterEnd'])
           && request.resource.data.date == date
-          && request.resource.data.km is number
-          && request.resource.data.km >= 0 && request.resource.data.km <= 1000
+          && request.resource.data.meterStart is int && request.resource.data.meterStart >= 0
+          && request.resource.data.meterEnd is int
+          && request.resource.data.meterEnd > request.resource.data.meterStart
+          && request.resource.data.km == request.resource.data.meterEnd - request.resource.data.meterStart
+          && request.resource.data.km <= 1000
+          && (('meter' in get(/databases/$(database)/documents/drivers/$(uid)).data)
+                ? request.resource.data.meterStart == get(/databases/$(database)/documents/drivers/$(uid)).data.meter
+                : true)
+          && getAfter(/databases/$(database)/documents/drivers/$(uid)).data.meter == request.resource.data.meterEnd
           && request.resource.data.earnings is number
           && request.resource.data.earnings >= 0 && request.resource.data.earnings <= 100000
           && request.resource.data.photoPath == 'meterPhotos/' + uid + '/' + date + '.jpg'

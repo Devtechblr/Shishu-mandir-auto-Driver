@@ -38,6 +38,7 @@ import {
   orderBy,
   limit,
   serverTimestamp,
+  writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -117,6 +118,9 @@ export async function loadProfile() {
       entries: all.entries,
       notifSeenAt: d.notifSeenAt?.toMillis ? d.notifSeenAt.toMillis() : 0,
       reminderSeen: d.reminderSeen || "",
+      // the last km meter reading (null until the first entry with a reading)
+      meter: Number.isInteger(d.meter) ? d.meter : null,
+      meterDate: d.meterDate || "",
     };
   } catch (e) {
     throw friendly(e);
@@ -214,14 +218,20 @@ export async function listEntries(month) {
   }
 }
 
-export async function addEntry({ date, km, earnings, photo }) {
+// meterStart: the last saved reading (or the starting reading, the very first time); meterEnd: today's reading.
+// The entry and the driver's last reading are saved together, so the next day must start from this reading.
+export async function addEntry({ date, meterStart, meterEnd, earnings, photo }) {
   const uid = auth.currentUser.uid;
+  const km = meterEnd - meterStart;
   try {
     const entryRef = doc(db, "drivers", uid, "entries", date);
     if ((await getDoc(entryRef)).exists()) throw userError("You already submitted an entry for this date");
     const photoPath = `meterPhotos/${uid}/${date}.jpg`;
     await uploadBytes(ref(storage, photoPath), photo, { contentType: "image/jpeg" });
-    await setDoc(entryRef, { date, km, earnings, photoPath, createdAt: serverTimestamp() });
+    const batch = writeBatch(db);
+    batch.set(entryRef, { date, km, earnings, photoPath, meterStart, meterEnd, createdAt: serverTimestamp() });
+    batch.update(doc(db, "drivers", uid), { meter: meterEnd, meterDate: date });
+    await batch.commit();
     await notify("entry", "Entry saved", `${date}: ${km} km, ₹${earnings.toLocaleString("en-IN")} earned. Thank you!`).catch(() => {});
   } catch (e) {
     throw friendly(e, "Could not submit. Please check your internet and try again.");
