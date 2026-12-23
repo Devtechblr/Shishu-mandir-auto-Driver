@@ -170,7 +170,7 @@
       </section>
       <footer class="credit auth-credit">
         <p class="credit-copy"><svg class="leaf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l9-9"/></svg>&copy; 2026 Shishu Mandir. All rights reserved.</p>
-        <p class="credit-dev">Developed &amp; Maintained by <span class="dcs">DCS</span> · <a href="privacy.html" class="privacy-link">Privacy Policy</a></p>
+        <p class="credit-dev">Developed &amp; Maintained by <span class="dcs">DCS</span> · <a href="privacy.html" class="privacy-link">Privacy</a> · <a href="terms.html" class="privacy-link">Terms</a> · <a href="help.html" class="privacy-link">Help</a></p>
       </footer>
     </div>
 
@@ -323,6 +323,7 @@
           </select>
           </label>
           <button class="menu-item" data-open="privacyDialog"><span>🛡️</span>Privacy policy</button>
+          <a class="menu-item" href="terms.html"><span>📄</span>Terms &amp; conditions</a>
           <button class="menu-item" data-open="helpDialog"><span>💬</span>Help &amp; support</button>
           <button class="menu-item" data-open="aboutDialog"><span>ℹ️</span>About the app</button>
           <button class="menu-item danger" id="logoutBtn"><span>↩</span>Logout</button>
@@ -403,7 +404,17 @@
         <h4>Your password</h4>
         <p>Your password is stored in a protected (encrypted) form. Nobody, including the trust, can read it.</p>
         <h4>Your choices</h4>
-        <p>You can update your name and auto number in your profile. To correct an entry or delete your account, please contact the Shishu Mandir office.</p>
+        <p>You can update your name and password in your profile. To correct an entry, please contact the Shishu Mandir office.</p>
+        <h4 id="deleteAccount">Delete your account</h4>
+        <p>You can ask Shishu Mandir to delete your driver account at any time.</p>
+        <ul>
+          <li><b>Deleted:</b> your sign-in account, profile, km meter photos and notifications.</li>
+          <li><b>May be kept:</b> daily km and earnings records the trust must keep for its records.</li>
+        </ul>
+        <p>After deleting, you cannot sign in or get your account back. It is usually done within 30 days.</p>
+        <a class="btn danger delete-btn" id="deleteRequest" href="mailto:admin@devcreationsblr.com?subject=Delete%20my%20Shishu%20Mandir%20Driver%20account&amp;body=Please%20delete%20my%20Shishu%20Mandir%20Driver%20account.%0AName%3A%20%0AMobile%20number%3A%20%0AAuto%20number%3A%20">🗑️ Delete account</a>
+        <p class="small muted">This opens an email to the Shishu Mandir team with the request. Add your name and number, then send it.</p>
+        <p><a href="privacy.html" class="policy-link">Read the full Privacy Policy →</a></p>
       </div>
       <button class="btn" data-close>I understand</button>
     </dialog>
@@ -413,12 +424,15 @@
       <div class="policy">
         <p><b>How to add your daily entry</b></p>
         <ol>
-          <li>Open <b>Home</b> at the end of the day.</li>
-          <li>Type the kilometers you ran and the money you earned.</li>
+          <li>Open <b>Home</b>. The date is today.</li>
+          <li>In <b>Total km reading</b>, type the number now on your km meter. It must be above the grey number (your total so far).</li>
+          <li>Type the money you earned today.</li>
           <li>Tap the camera box and take a clear photo of the km meter.</li>
           <li>Tap <b>Submit Entry</b>.</li>
         </ol>
-        <p>Made a mistake, or forgot your password? Please contact the Shishu Mandir office.</p>
+        <p>Missed a day, made a mistake, or forgot your password? Please contact the Shishu Mandir office.</p>
+        <p>Email: <a href="mailto:admin@devcreationsblr.com">admin@devcreationsblr.com</a></p>
+        <p><a href="help.html" class="policy-link">More help and common questions →</a></p>
       </div>
       <button class="btn" data-close>Close</button>
     </dialog>
@@ -426,8 +440,10 @@
     <dialog id="aboutDialog" class="sheet">
       <div class="logo-box"><img src="images/logo.png" alt="" /></div>
       <h3 class="center">Shishu Mandir Autos</h3>
-      <p class="muted center">Driver App · Version 1.0</p>
+      <p class="muted center">Driver App · Version 2.1</p>
       <p class="center small">Where liberation is awakening!</p>
+      <p class="center small">Daily km and earnings for Shishu Mandir's women EV auto drivers. Developed &amp; maintained by DCS.</p>
+      <p class="center small about-links"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="help.html">Help</a></p>
       <button class="btn" data-close>Close</button>
     </dialog>
 
