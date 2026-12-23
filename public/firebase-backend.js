@@ -119,7 +119,7 @@ export async function loadProfile() {
       notifSeenAt: d.notifSeenAt?.toMillis ? d.notifSeenAt.toMillis() : 0,
       reminderSeen: d.reminderSeen || "",
       // the last km meter reading (null until the first entry with a reading)
-      meter: Number.isInteger(d.meter) ? d.meter : null,
+      meter: typeof d.meter === "number" ? d.meter : null,
       meterDate: d.meterDate || "",
     };
   } catch (e) {
@@ -222,7 +222,7 @@ export async function listEntries(month) {
 // The entry and the driver's last reading are saved together, so the next day must start from this reading.
 export async function addEntry({ date, meterStart, meterEnd, earnings, photo }) {
   const uid = auth.currentUser.uid;
-  const km = meterEnd - meterStart;
+  const km = Math.round((meterEnd - meterStart) * 10) / 10;
   try {
     const entryRef = doc(db, "drivers", uid, "entries", date);
     if ((await getDoc(entryRef)).exists()) throw userError("You already submitted an entry for this date");
