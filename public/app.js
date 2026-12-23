@@ -2,6 +2,17 @@
 import * as fb from "./firebase-backend.js";
 import { t, applyLang, setLang } from "./i18n.js";
 
+// A phone may still hold an older copy of the page than this code. Then fetch the page fresh and reload
+// once (only once, so it can never loop).
+if (!document.querySelector('#entryForm input[name="meter"]')) {
+  if (!sessionStorage.getItem("pageRefreshed")) {
+    sessionStorage.setItem("pageRefreshed", "1");
+    fetch(location.pathname, { cache: "reload" }).finally(() => location.reload());
+  }
+  throw new Error("Old copy of the page; reloading");
+}
+sessionStorage.removeItem("pageRefreshed");
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
