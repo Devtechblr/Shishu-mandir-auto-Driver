@@ -145,7 +145,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'notifSeenAt', 'reminderSeen', 'meter', 'meterDate'])
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['meter', 'meterDate'])
             || (request.resource.data.meterDate == todayIndia()
-                && request.resource.data.meter is int
+                && request.resource.data.meter is number
                 && (!('meter' in resource.data) || request.resource.data.meter > resource.data.meter)
                 && !exists(/databases/$(database)/documents/drivers/$(uid)/entries/$(todayIndia()))
                 && getAfter(/databases/$(database)/documents/drivers/$(uid)/entries/$(todayIndia())).data.meterEnd
@@ -184,9 +184,9 @@ service cloud.firestore {
       }
 
       // Daily entries: one per date, only for today (India time), cannot be changed or deleted after submitting.
-      // The driver types the km meter reading; km run = this reading - the last one (meterStart).
-      // meterStart must be the reading saved with the last entry. A driver's very first reading is its own
-      // starting point: meterStart == meterEnd and 0 km that day.
+      // The driver types the new total km (meterEnd); km run = meterEnd - meterStart (the total so far).
+      // meterStart must be the total saved with the last entry. Before that (no 'meter' saved yet) the app
+      // uses the sum of the driver's km so far.
       match /entries/{date} {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
         allow create: if signedIn()
@@ -194,14 +194,15 @@ service cloud.firestore {
           && date == todayIndia()
           && request.resource.data.keys().hasOnly(['date', 'km', 'earnings', 'photoPath', 'createdAt', 'meterStart', 'meterEnd'])
           && request.resource.data.date == date
-          && request.resource.data.meterStart is int && request.resource.data.meterStart >= 0
-          && request.resource.data.meterEnd is int
-          && request.resource.data.km == request.resource.data.meterEnd - request.resource.data.meterStart
-          && request.resource.data.km <= 1000
-          && (('meter' in get(/databases/$(database)/documents/drivers/$(uid)).data)
-                ? (request.resource.data.meterStart == get(/databases/$(database)/documents/drivers/$(uid)).data.meter
-                   && request.resource.data.meterEnd > request.resource.data.meterStart)
-                : request.resource.data.meterEnd == request.resource.data.meterStart)
+          && request.resource.data.meterStart is number && request.resource.data.meterStart >= 0
+          && request.resource.data.meterEnd is number
+          && request.resource.data.meterEnd > request.resource.data.meterStart
+          && request.resource.data.km is number
+          && request.resource.data.km > 0 && request.resource.data.km <= 1000
+          && request.resource.data.km >= request.resource.data.meterEnd - request.resource.data.meterStart - 0.05
+          && request.resource.data.km <= request.resource.data.meterEnd - request.resource.data.meterStart + 0.05
+          && (!('meter' in get(/databases/$(database)/documents/drivers/$(uid)).data)
+              || request.resource.data.meterStart == get(/databases/$(database)/documents/drivers/$(uid)).data.meter)
           && getAfter(/databases/$(database)/documents/drivers/$(uid)).data.meter == request.resource.data.meterEnd
           && request.resource.data.earnings is number
           && request.resource.data.earnings >= 0 && request.resource.data.earnings <= 100000
