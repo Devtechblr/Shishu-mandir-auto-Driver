@@ -626,3 +626,4 @@ button, a, input, label { -webkit-tap-highlight-color: transparent; }
 a.menu-item { text-decoration: none; }
 a.btn { display: block; text-align: center; text-decoration: none; }
 .policy a.policy-link, .about-links a { color: var(--green-dark); font-weight: 700; text-decoration: none; }
+.policy .delete-btn { margin: 10px 0 6px; padding: 12px; font-size: 15px; color: #fff; }
