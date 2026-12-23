@@ -33,6 +33,9 @@
         <span class="leaf l1" aria-hidden="true"></span>
         <span class="leaf l2" aria-hidden="true"></span>
         <span class="leaf l3" aria-hidden="true"></span>
+        <label class="lang-wrap">🌐 <select class="lang-pick" id="langAuth" aria-label="Language">
+            <option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
+          </select></label>
         <!-- logo on the left, name with the tagline under it on the right -->
         <div class="brand-row">
           <div class="logo-box"><img src="images/logo.png" alt="Shishu Mandir logo" /></div>
@@ -103,66 +106,66 @@
 
       <section class="card">
         <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="login" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Login</button>
-          <button class="tab" data-tab="register" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>Register</button>
+          <button class="tab active" data-tab="login" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span data-i18n="login">Login</span></button>
+          <button class="tab" data-tab="register" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span data-i18n="register">Register</span></button>
           <span class="tab-indicator"></span>
         </div>
 
         <form id="loginForm" class="form active" novalidate>
           <label class="field">
-            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>Phone Number</span>
+            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span data-i18n="phone">Phone Number</span></span>
             <div class="input-wrap">
               <span class="prefix">+91</span>
-              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number" required />
+              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number" data-i18n-ph="phonePh" required />
             </div>
           </label>
           <label class="field">
-            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Password</span>
+            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="password">Password</span></span>
             <div class="input-wrap">
-              <input type="password" name="password" placeholder="Enter password" required />
+              <input type="password" name="password" placeholder="Enter password" data-i18n-ph="passwordPh" required />
               <button type="button" class="toggle-pw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
             </div>
           </label>
-          <a href="#" class="link forgot" id="forgotLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>Forgot password?</a>
+          <a href="#" class="link forgot" id="forgotLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg><span data-i18n="forgot">Forgot password?</span></a>
           <p class="msg" aria-live="polite"></p>
-          <button type="submit" class="btn btn-go">Login<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-          <p class="switch"><span>New driver? <a href="#" data-goto="register" class="link">Register here</a></span></p>
+          <button type="submit" class="btn btn-go"><span data-i18n="login">Login</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+          <p class="switch"><span><span data-i18n="newDriver">New driver?</span> <a href="#" data-goto="register" class="link" data-i18n="registerHere">Register here</a></span></p>
         </form>
 
         <form id="registerForm" class="form" novalidate>
           <label class="field">
-            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>Phone Number</span>
+            <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span data-i18n="phone">Phone Number</span></span>
             <div class="input-wrap">
               <span class="prefix">+91</span>
-              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Number given to Shishu Mandir" required />
+              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Number given to Shishu Mandir" data-i18n-ph="regPhonePh" required />
             </div>
           </label>
           <p class="lookup" id="lookupStatus">Enter your phone number to find your details</p>
 
           <div class="reg-details" id="regDetails" hidden>
             <label class="field">
-              <span class="label">Full Name</span>
-              <div class="input-wrap"><input type="text" name="name" placeholder="Enter your name" required /></div>
+              <span class="label" data-i18n="fullName">Full Name</span>
+              <div class="input-wrap"><input type="text" name="name" placeholder="Enter your name" data-i18n-ph="namePh" required /></div>
             </label>
             <label class="field">
-              <span class="label">Auto Number <small>(from Shishu Mandir records)</small></span>
+              <span class="label"><span data-i18n="autoNumber">Auto Number</span> <small data-i18n="autoFromRecords">(from Shishu Mandir records)</small></span>
               <div class="input-wrap locked"><input type="text" name="autoNumber" readonly tabindex="-1" /><span class="suffix">🔒</span></div>
             </label>
             <label class="field">
-              <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Password</span>
+              <span class="label"><svg class="lab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="password">Password</span></span>
               <div class="input-wrap">
-                <input type="password" name="password" placeholder="Min 6 characters" required />
+                <input type="password" name="password" placeholder="Min 6 characters" data-i18n-ph="passwordMinPh" required />
                 <button type="button" class="toggle-pw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
               </div>
             </label>
             <label class="field">
-              <span class="label">Confirm Password</span>
-              <div class="input-wrap"><input type="password" name="confirm" placeholder="Re-enter password" required /></div>
+              <span class="label" data-i18n="confirmPassword">Confirm Password</span>
+              <div class="input-wrap"><input type="password" name="confirm" placeholder="Re-enter password" data-i18n-ph="confirmPh" required /></div>
             </label>
           </div>
           <p class="msg" aria-live="polite"></p>
-          <button type="submit" class="btn btn-go">Create Account<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-          <p class="switch"><span>Already registered? <a href="#" data-goto="login" class="link">Login</a></span></p>
+          <button type="submit" class="btn btn-go"><span data-i18n="createAccount">Create Account</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+          <p class="switch"><span><span data-i18n="already">Already registered?</span> <a href="#" data-goto="login" class="link" data-i18n="login">Login</a></span></p>
         </form>
       </section>
       <footer class="credit auth-credit">
@@ -192,66 +195,75 @@
         <div class="push-card" id="pushCard" hidden>
           <span class="push-icon" aria-hidden="true">🔔</span>
           <div class="push-text">
-            <p class="push-title">Turn on notifications</p>
-            <p class="push-body">Get notices and messages from the office even when the app is closed.</p>
+            <p class="push-title" data-i18n="pushTitle">Turn on notifications</p>
+            <p class="push-body" data-i18n="pushBody">Get notices and messages from the office even when the app is closed.</p>
             <div class="push-actions">
-              <button type="button" class="push-on" id="pushOnBtn">Turn on</button>
-              <button type="button" class="link-btn" id="pushLaterBtn">Later</button>
+              <button type="button" class="push-on" id="pushOnBtn" data-i18n="turnOn">Turn on</button>
+              <button type="button" class="link-btn" id="pushLaterBtn" data-i18n="later">Later</button>
             </div>
           </div>
         </div>
         <div class="box earn-box">
         <div class="section-head first">
-          <h4 class="section-title">My Earnings</h4>
+          <h4 class="section-title" data-i18n="myEarnings">My Earnings</h4>
           <input type="month" class="month-pick" id="homeMonth" aria-label="Choose month" />
         </div>
         <section class="stats">
-          <div class="stat"><p class="stat-num" id="mEarn">₹0</p><p class="stat-label">Earned</p></div>
-          <div class="stat"><p class="stat-num" id="mKm">0</p><p class="stat-label">Kilometers</p></div>
-          <div class="stat"><p class="stat-num" id="mDays">0</p><p class="stat-label">Days worked</p></div>
+          <div class="stat"><p class="stat-num" id="mEarn">₹0</p><p class="stat-label" data-i18n="earned">Earned</p></div>
+          <div class="stat"><p class="stat-num" id="mKm">0</p><p class="stat-label" data-i18n="kilometers">Kilometers</p></div>
+          <div class="stat"><p class="stat-num" id="mDays">0</p><p class="stat-label" data-i18n="daysWorked">Days worked</p></div>
         </section>
 
         <div class="overall">
           <div>
-            <p class="overall-label">Overall earned (all time)</p>
+            <p class="overall-label" data-i18n="overallEarned">Overall earned (all time)</p>
             <p class="overall-num" id="allEarn">₹0</p>
           </div>
           <div class="overall-side">
-            <p><b id="allKm">0</b> km</p>
-            <p><b id="allDays">0</b> days</p>
+            <p><b id="allKm">0</b> <span data-i18n="km">km</span></p>
+            <p><b id="allDays">0</b> <span data-i18n="days">days</span></p>
           </div>
         </div>
         </div>
 
         <div class="box entry-box">
           <div class="box-head">
-            <h3>Daily Entry</h3>
-            <span class="pill" id="todayPill">Today</span>
+            <h3 data-i18n="dailyEntry">Daily Entry</h3>
+            <span class="pill" id="todayPill" data-i18n="today">Today</span>
           </div>
 
           <div class="done" id="todayDone" hidden>
             <div class="done-icon">✓</div>
             <div>
-              <p class="done-title">Today's entry submitted</p>
+              <p class="done-title" data-i18n="todayDone">Today's entry submitted</p>
               <p class="done-sub" id="todayDoneText"></p>
             </div>
           </div>
 
           <form id="entryForm" novalidate>
             <label class="field">
-              <span class="label">Date</span>
-              <div class="input-wrap"><input type="date" name="date" required /></div>
+              <span class="label" data-i18n="date">Date</span>
+              <div class="input-wrap locked"><input type="date" name="date" required readonly tabindex="-1" /><span class="suffix">🔒</span></div>
+            </label>
+            <p class="hint" data-i18n="todayOnly">Entries can be added only for today. Past days cannot be added.</p>
+            <!-- only the very first time: the meter reading before today's driving -->
+            <label class="field" id="startField" hidden>
+              <span class="label" data-i18n="meterStart">Km meter reading at start (first time only)</span>
+              <div class="input-wrap">
+                <input type="number" name="meterStart" inputmode="numeric" min="0" step="1" placeholder="0" />
+                <span class="suffix">km</span>
+              </div>
             </label>
             <div class="two">
               <label class="field">
-                <span class="label">Kilometers run</span>
+                <span class="label" data-i18n="meterNow">Km meter reading</span>
                 <div class="input-wrap">
-                  <input type="number" name="km" inputmode="decimal" min="0" step="0.1" placeholder="0" required />
+                  <input type="number" name="meter" inputmode="numeric" min="0" step="1" placeholder="0" required />
                   <span class="suffix">km</span>
                 </div>
               </label>
               <label class="field">
-                <span class="label">Earned today</span>
+                <span class="label" data-i18n="earnedToday">Earned today</span>
                 <div class="input-wrap">
                   <span class="prefix">₹</span>
                   <input type="number" name="earnings" inputmode="decimal" min="0" step="1" placeholder="0" required />
@@ -259,26 +271,28 @@
               </label>
             </div>
 
-            <span class="label">Photo of km meter</span>
+            <p class="meter-info" id="meterInfo" hidden></p>
+
+            <span class="label" data-i18n="meterPhoto">Photo of km meter</span>
             <label class="photo-pick" id="photoPick">
               <input type="file" name="photo" accept="image/*" capture="environment" hidden />
               <img id="photoPreview" alt="" hidden />
               <span class="photo-empty" id="photoEmpty">
                 <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-                Tap to take photo
+                <span data-i18n="tapPhoto">Tap to take photo</span>
               </span>
-              <span class="photo-busy" id="photoBusy" hidden><span class="spin"></span>Preparing photo…</span>
+              <span class="photo-busy" id="photoBusy" hidden><span class="spin"></span><span data-i18n="preparingPhoto">Preparing photo…</span></span>
             </label>
             <p class="photo-size" id="photoSize" hidden></p>
 
             <p class="msg" aria-live="polite"></p>
-            <button type="submit" class="btn" id="entrySubmit">Submit Entry</button>
+            <button type="submit" class="btn" id="entrySubmit" data-i18n="submitEntry">Submit Entry</button>
           </form>
         </div>
 
         <div class="section-head">
-          <h4 class="section-title">Recent entries</h4>
-          <a href="#" class="link" data-page="history">See all</a>
+          <h4 class="section-title" data-i18n="recentEntries">Recent entries</h4>
+          <a href="#" class="link" data-page="history" data-i18n="seeAll">See all</a>
         </div>
         <div class="list" id="recentList"></div>
       </section>
@@ -311,6 +325,11 @@
         <div class="box menu">
           <button class="menu-item" data-open="editDialog"><span>✏️</span>Edit profile</button>
           <button class="menu-item" data-open="passwordDialog"><span>🔒</span>Change password</button>
+          <label class="menu-item lang-item"><span>🌐</span><span data-i18n="language">Language</span>
+            <select class="lang-pick" id="langProfile" aria-label="Language">
+            <option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
+          </select>
+          </label>
           <button class="menu-item" data-open="privacyDialog"><span>🛡️</span>Privacy policy</button>
           <button class="menu-item" data-open="helpDialog"><span>💬</span>Help &amp; support</button>
           <button class="menu-item" data-open="aboutDialog"><span>ℹ️</span>About the app</button>
@@ -323,9 +342,9 @@
       </section>
 
       <nav class="bottom-nav">
-        <button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" /></svg>Home</button>
-        <button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 9h8M8 13h8M8 17h5" /></svg>History</button>
-        <button class="nav-item" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></svg>Profile</button>
+        <button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" /></svg><span data-i18n="navHome">Home</span></button>
+        <button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 9h8M8 13h8M8 17h5" /></svg><span data-i18n="navHistory">History</span></button>
+        <button class="nav-item" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></svg><span data-i18n="navProfile">Profile</span></button>
       </nav>
     </div>
 
