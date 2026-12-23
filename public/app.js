@@ -512,39 +512,35 @@ entryForm.date.addEventListener("change", updateEntryState);
 
 // ---------- km meter reading ----------
 // The driver types the number on the km meter. It must be above the last saved reading (me.meter);
-// the km run today = this reading - the last one. The very first time there is no last reading,
-// so the driver also types the reading at the start of the day.
+// the km run today = this reading - the last one. A driver's very first reading has nothing before it:
+// it becomes the starting point, and that day counts 0 km.
 const readInt = (v) => (v === "" || v == null ? null : Number(v));
-
-function meterStartValue() {
-  return me?.meter != null ? me.meter : readInt(entryForm.meterStart.value);
-}
 
 function updateMeterInfo() {
   if (!me) return;
   const first = me.meter == null;
-  $("#startField").hidden = !first;
-  entryForm.meterStart.required = first;
   entryForm.meter.min = first ? 0 : me.meter + 1;
   entryForm.meter.placeholder = first ? "0" : t("above", { n: num(me.meter) });
   const info = $("#meterInfo");
-  const start = meterStartValue();
   const now = readInt(entryForm.meter.value);
   info.hidden = false;
   info.classList.remove("bad");
-  if (now != null && start != null && Number.isInteger(now) && Number.isInteger(start)) {
-    if (now > start) {
-      info.innerHTML = t("meterRun", { km: num(now - start), from: num(start), to: num(now) });
+  if (first) {
+    info.innerHTML = esc(t("meterFirst"));
+    return;
+  }
+  if (now != null && Number.isInteger(now)) {
+    if (now > me.meter) {
+      info.innerHTML = t("meterRun", { km: num(now - me.meter), from: num(me.meter), to: num(now) });
       return;
     }
     info.classList.add("bad");
-    info.innerHTML = t("meterBelow", { n: num(start) });
+    info.innerHTML = t("meterBelow", { n: num(me.meter) });
     return;
   }
-  info.innerHTML = first ? esc(t("meterFirst")) : t("meterLast", { n: num(me.meter), date: esc(prettyDate(me.meterDate)) });
+  info.innerHTML = t("meterLast", { n: num(me.meter), date: esc(prettyDate(me.meterDate)) });
 }
 entryForm.meter.addEventListener("input", updateMeterInfo);
-entryForm.meterStart.addEventListener("input", updateMeterInfo);
 
 function updateEntryState() {
   const d = entryForm.date.value;
@@ -576,17 +572,19 @@ entryForm.addEventListener("submit", async (e) => {
     resetEntryForm();
     return setMsg(f, t("errNotToday"));
   }
-  const start = meterStartValue();
+  const first = me.meter == null;
   const end = readInt(f.meter.value);
-  if (me.meter == null && (start == null || !Number.isInteger(start) || start < 0)) return setMsg(f, t("errMeterStart"));
+  const start = first ? end : me.meter; // the first reading is the starting point: 0 km that day
   if (end == null || !Number.isInteger(end) || end < 0) return setMsg(f, t("errMeter"));
-  if (end <= start) return setMsg(f, t("errMeterLow", { n: num(start) }));
+  if (!first && end <= start) return setMsg(f, t("errMeterLow", { n: num(start) }));
   if (end - start > 1000) return setMsg(f, t("errMeterHigh"));
   if (earnings === "" || Number(earnings) < 0) return setMsg(f, t("errEarnings"));
   if (!photoData) return setMsg(f, t("errPhoto"));
   const ok = await askConfirm(
     t("confirmTitle"),
-    t("confirmBody", { date: prettyDate(date), from: num(start), to: num(end), km: num(end - start), money: money(earnings) }),
+    first
+      ? t("confirmFirst", { date: prettyDate(date), to: num(end), money: money(earnings) })
+      : t("confirmBody", { date: prettyDate(date), from: num(start), to: num(end), km: num(end - start), money: money(earnings) }),
     t("submit")
   );
   if (!ok) return;

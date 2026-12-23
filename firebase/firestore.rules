@@ -185,7 +185,8 @@ service cloud.firestore {
 
       // Daily entries: one per date, only for today (India time), cannot be changed or deleted after submitting.
       // The driver types the km meter reading; km run = this reading - the last one (meterStart).
-      // meterStart must be the reading saved with the last entry; only the very first entry types its own.
+      // meterStart must be the reading saved with the last entry. A driver's very first reading is its own
+      // starting point: meterStart == meterEnd and 0 km that day.
       match /entries/{date} {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
         allow create: if signedIn()
@@ -195,12 +196,12 @@ service cloud.firestore {
           && request.resource.data.date == date
           && request.resource.data.meterStart is int && request.resource.data.meterStart >= 0
           && request.resource.data.meterEnd is int
-          && request.resource.data.meterEnd > request.resource.data.meterStart
           && request.resource.data.km == request.resource.data.meterEnd - request.resource.data.meterStart
           && request.resource.data.km <= 1000
           && (('meter' in get(/databases/$(database)/documents/drivers/$(uid)).data)
-                ? request.resource.data.meterStart == get(/databases/$(database)/documents/drivers/$(uid)).data.meter
-                : true)
+                ? (request.resource.data.meterStart == get(/databases/$(database)/documents/drivers/$(uid)).data.meter
+                   && request.resource.data.meterEnd > request.resource.data.meterStart)
+                : request.resource.data.meterEnd == request.resource.data.meterStart)
           && getAfter(/databases/$(database)/documents/drivers/$(uid)).data.meter == request.resource.data.meterEnd
           && request.resource.data.earnings is number
           && request.resource.data.earnings >= 0 && request.resource.data.earnings <= 100000
